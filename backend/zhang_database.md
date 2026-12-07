@@ -522,3 +522,20 @@ INSERT INTO `zhang_show_still` (`zhang_show_id`, `zhang_image`, `zhang_caption`,
 UPDATE `zhang_show` SET `zhang_cover` = 'images/zhang_cover_music_3.jpeg' WHERE `zhang_id` = 3;
 UPDATE `zhang_show` SET `zhang_cover` = 'images/zhang_cover_singer_3.jpg' WHERE `zhang_id` = 4;
 ```
+
+## 2026-12-07 16:30:00 演出 id=1 文案改为周杰伦
+
+封面、场馆、场次不变；首页轮播按用户要求保持周深。
+
+```sql
+UPDATE `zhang_show`
+SET `zhang_title` = '周杰伦「嘉年华」世界巡回演唱会·上海站',
+    `zhang_artist` = '周杰伦',
+    `zhang_tags` = '流行,巡演,华语天王',
+    `zhang_description` = '华语乐坛天王周杰伦携「嘉年华」世界巡回演唱会登陆上海，钢琴独奏、中国风舞台与经典金曲轮番上演，《七里香》《青花瓷》《晴天》一次听够，带你重回青春现场。'
+WHERE `zhang_id` = 1;
+
+UPDATE `zhang_comment`
+SET `zhang_content` = '现场氛围太好了，周杰伦的现场真的很稳，经典歌一首接一首，全场大合唱太感动了。'
+WHERE `zhang_show_id` = 1 AND `zhang_content` LIKE '%周深%';
+```
