@@ -389,3 +389,35 @@ UPDATE zhang_show SET zhang_cover = CASE zhang_id
 END
 WHERE zhang_id BETWEEN 1 AND 20;
 ```
+
+## 2026-12-07 14:28:49
+
+按图片实际画面内容重新匹配 20 场演出封面（避免“觉醒年代”“脱口秀”等与演出文字冲突的图片），并同步更新 `backend/data/zhang_init.sql`。已执行，受影响 20 行。
+
+```sql
+USE zhang_damai;
+
+UPDATE zhang_show SET zhang_cover = CASE zhang_id
+  WHEN 1 THEN 'images/zhang_cover_music_5.jpeg'      -- 周深：男歌手特写
+  WHEN 2 THEN 'images/zhang_cover_concert_1.jpeg'    -- 五月天：体育馆灯海
+  WHEN 3 THEN 'images/zhang_cover_concert_2.jpeg'    -- 林俊杰：环形舞台
+  WHEN 4 THEN 'images/zhang_cover_music_3.jpeg'      -- 薛之谦：星空舞台
+  WHEN 5 THEN 'images/zhang_cover_music_1.jpeg'      -- 李荣浩：音乐节舞台
+  WHEN 6 THEN 'images/zhang_cover_music_2.jpeg'      -- 痛仰：摇滚乐队现场
+  WHEN 7 THEN 'images/zhang_cover_drama_3.jpeg'      -- 雷雨：剧照
+  WHEN 8 THEN 'images/zhang_cover_drama_1.jpeg'      -- 暗恋桃花源：民国群像
+  WHEN 9 THEN 'images/zhang_cover_drama_2.jpeg'      -- 茶馆：老北京街景
+  WHEN 10 THEN 'images/zhang_cover_musical_4.jpeg'   -- 猫：金色剧院
+  WHEN 11 THEN 'images/zhang_cover_musical_1.jpeg'   -- 剧院魅影：幽蓝布景
+  WHEN 12 THEN 'images/zhang_cover_musical_2.jpeg'   -- 巴黎圣母院：古典剧院
+  WHEN 13 THEN 'images/zhang_cover_kids_4.jpeg'      -- 小王子：奇幻装置
+  WHEN 14 THEN 'images/zhang_cover_kids_2.jpeg'      -- 冰雪奇缘：嘉年华彩灯
+  WHEN 15 THEN 'images/zhang_cover_kids_5.png'       -- 绿野仙踪：孩童田野
+  WHEN 16 THEN 'images/zhang_cover_concert_4.jpeg'   -- 新年交响：红色剧院空场
+  WHEN 17 THEN 'images/zhang_cover_concert_5.jpeg'   -- 维也纳童声：现代音乐厅
+  WHEN 18 THEN 'images/zhang_cover_concert_3.jpg'    -- 久石让：大屏演出现场
+  WHEN 19 THEN 'images/zhang_cover_art_3.jpeg'       -- 梵高展：圆形光影作品
+  WHEN 20 THEN 'images/zhang_cover_art_2.jpg'        -- teamLab：沉浸装置
+END
+WHERE zhang_id BETWEEN 1 AND 20;
+```
