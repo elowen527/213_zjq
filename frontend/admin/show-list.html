@@ -1,0 +1,71 @@
+<!--
+姓名：张钧乔| 学号：24002100213 |
+时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>演出管理 - 大麦网后台</title>
+  <link rel="stylesheet" href="../css/zhang_admin.css">
+</head>
+<body data-title="演出管理">
+  <div class="zhang_admin_layout">
+    <aside class="zhang_admin_sidebar" id="zhang_admin_sidebar"></aside>
+    <div class="zhang_admin_main">
+      <header class="zhang_admin_topbar" id="zhang_admin_topbar"></header>
+
+      <main class="zhang_admin_content">
+        <div class="zhang_admin_toolbar">
+          <div class="zhang_admin_search">
+            <svg class="zhang_icon"><use href="../images/zhang_icons.svg#zi_search"></use></svg>
+            <input type="text" id="zhang_show_search" placeholder="搜索标题 / 艺人 / 场馆">
+          </div>
+          <select class="zhang_admin_select" id="zhang_show_category">
+            <option value="">全部品类</option>
+            <option value="演唱会">演唱会</option>
+            <option value="话剧">话剧</option>
+            <option value="音乐剧">音乐剧</option>
+            <option value="儿童剧">儿童剧</option>
+            <option value="音乐会">音乐会</option>
+            <option value="展览">展览</option>
+          </select>
+          <button class="zhang_admin_btn zhang_admin_btn_ghost" id="zhang_show_search_btn" type="button">搜索</button>
+          <span class="zhang_admin_spacer"></span>
+          <a class="zhang_admin_btn zhang_admin_btn_primary" href="show-edit.html">
+            <svg class="zhang_icon"><use href="../images/zhang_icons.svg#zi_plus"></use></svg>
+            新增演出
+          </a>
+        </div>
+
+        <div class="zhang_admin_table_wrap">
+          <table class="zhang_admin_table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>封面</th>
+                <th>演出标题</th>
+                <th>品类</th>
+                <th>城市 / 场馆</th>
+                <th>演出时间</th>
+                <th>票价</th>
+                <th>状态</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="zhang_show_tbody">
+              <tr><td colspan="9"><div class="zhang_loading"><span class="zhang_spinner"></span>正在加载…</div></td></tr>
+            </tbody>
+          </table>
+          <div class="zhang_admin_pagination" id="zhang_show_pager"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/zhang_common.js"></script>
+  <script src="../js/zhang_admin_common.js"></script>
+  <script src="../js/zhang_admin_show_list.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!--
+姓名：张钧乔| 学号：24002100213 |
+时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>仪表盘 - 大麦网后台</title>
+  <link rel="stylesheet" href="../css/zhang_admin.css">
+</head>
+<body data-title="仪表盘">
+  <div class="zhang_admin_layout">
+    <aside class="zhang_admin_sidebar" id="zhang_admin_sidebar"></aside>
+    <div class="zhang_admin_main">
+      <header class="zhang_admin_topbar" id="zhang_admin_topbar"></header>
+
+      <main class="zhang_admin_content">
+        <div class="zhang_admin_cards">
+          <div class="zhang_admin_card">
+            <small>演出总数</small>
+            <strong id="zhang_stat_show">-</strong>
+            <span class="zhang_admin_card_icon"><svg class="zhang_icon"><use href="../images/zhang_icons.svg#zi_show"></use></svg></span>
+          </div>
+          <div class="zhang_admin_card">
+            <small>注册用户</small>
+            <strong id="zhang_stat_user">-</strong>
+            <span class="zhang_admin_card_icon"><svg class="zhang_icon"><use href="../images/zhang_icons.svg#zi_users"></use></svg></span>
+          </div>
+          <div class="zhang_admin_card">
+            <small>订单总数</small>
+            <strong id="zhang_stat_order">-</strong>
+            <span class="zhang_admin_card_icon"><svg class="zhang_icon"><use href="../images/zhang_icons.svg#zi_order"></use></svg></span>
+          </div>
+          <div class="zhang_admin_card">
+            <small>已支付成交额</small>
+            <strong id="zhang_stat_amount">-</strong>
+            <span class="zhang_admin_card_icon"><svg class="zhang_icon"><use href="../images/zhang_icons.svg#zi_chart"></use></svg></span>
+          </div>
+        </div>
+
+        <div class="zhang_admin_charts">
+          <section class="zhang_admin_chart">
+            <h2>演出品类占比</h2>
+            <small>数据来源：/api/admin/stat/overview</small>
+            <div class="zhang_admin_chart_box" id="zhang_chart_pie"></div>
+          </section>
+          <section class="zhang_admin_chart">
+            <h2>近 7 天订单趋势</h2>
+            <small>订单数量（柱状）与成交金额（折线）</small>
+            <div class="zhang_admin_chart_box" id="zhang_chart_bar"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/zhang_common.js"></script>
+  <script src="../js/zhang_admin_common.js"></script>
+  <script src="../lib/echarts.min.js"></script>
+  <script src="../js/zhang_admin_dashboard.js"></script>
+</body>
+</html>

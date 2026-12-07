@@ -1,0 +1,64 @@
+<!--
+姓名：张钧乔| 学号：24002100213 |
+时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>订单管理 - 大麦网后台</title>
+  <link rel="stylesheet" href="../css/zhang_admin.css">
+</head>
+<body data-title="订单管理">
+  <div class="zhang_admin_layout">
+    <aside class="zhang_admin_sidebar" id="zhang_admin_sidebar"></aside>
+    <div class="zhang_admin_main">
+      <header class="zhang_admin_topbar" id="zhang_admin_topbar"></header>
+
+      <main class="zhang_admin_content">
+        <div class="zhang_admin_toolbar">
+          <div class="zhang_admin_search">
+            <svg class="zhang_icon"><use href="../images/zhang_icons.svg#zi_search"></use></svg>
+            <input type="text" id="zhang_order_search" placeholder="搜索订单号 / 演出 / 用户名">
+          </div>
+          <select class="zhang_admin_select" id="zhang_order_status">
+            <option value="">全部状态</option>
+            <option value="待支付">待支付</option>
+            <option value="已支付">已支付</option>
+            <option value="已取消">已取消</option>
+          </select>
+          <button class="zhang_admin_btn zhang_admin_btn_ghost" id="zhang_order_search_btn" type="button">搜索</button>
+        </div>
+
+        <div class="zhang_admin_table_wrap">
+          <table class="zhang_admin_table">
+            <thead>
+              <tr>
+                <th>订单号</th>
+                <th>演出</th>
+                <th>用户</th>
+                <th>场次</th>
+                <th>座位</th>
+                <th>数量</th>
+                <th>金额</th>
+                <th>状态</th>
+                <th>下单时间</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="zhang_order_tbody">
+              <tr><td colspan="10"><div class="zhang_loading"><span class="zhang_spinner"></span>正在加载…</div></td></tr>
+            </tbody>
+          </table>
+          <div class="zhang_admin_pagination" id="zhang_order_pager"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/zhang_common.js"></script>
+  <script src="../js/zhang_admin_common.js"></script>
+  <script src="../js/zhang_admin_order_list.js"></script>
+</body>
+</html>

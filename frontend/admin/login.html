@@ -1,0 +1,50 @@
+<!--
+姓名：张钧乔| 学号：24002100213 |
+时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>管理员登录 - 大麦网后台</title>
+  <link rel="stylesheet" href="../css/zhang_admin.css">
+</head>
+<body>
+  <main class="zhang_admin_login_page">
+    <section class="zhang_admin_login_card">
+      <h1>大麦<span>管理后台</span></h1>
+      <p class="zhang_admin_login_hint">请使用管理员账号登录，普通账号无权访问后台。</p>
+
+      <form id="zhang_admin_login_form" novalidate>
+        <div class="zhang_admin_form_item">
+          <label for="zhang_admin_username">管理员账号</label>
+          <input class="zhang_admin_input" id="zhang_admin_username" type="text" placeholder="请输入管理员用户名" autocomplete="username">
+          <p class="zhang_admin_form_error" id="zhang_admin_username_error"></p>
+        </div>
+        <div class="zhang_admin_form_item">
+          <label for="zhang_admin_password">密码</label>
+          <input class="zhang_admin_input" id="zhang_admin_password" type="password" placeholder="请输入密码" autocomplete="current-password">
+          <p class="zhang_admin_form_error" id="zhang_admin_password_error"></p>
+        </div>
+        <div class="zhang_admin_form_item">
+          <label for="zhang_admin_captcha">图形验证码</label>
+          <div class="zhang_admin_captcha_row">
+            <input class="zhang_admin_input" id="zhang_admin_captcha" type="text" maxlength="4" placeholder="请输入验证码">
+            <img class="zhang_admin_captcha_img" id="zhang_admin_captcha_img" alt="图形验证码" title="点击刷新">
+          </div>
+          <p class="zhang_admin_form_error" id="zhang_admin_captcha_error"></p>
+        </div>
+
+        <button class="zhang_admin_btn zhang_admin_btn_primary" id="zhang_admin_login_submit" type="submit">登录后台</button>
+      </form>
+
+      <div class="zhang_admin_login_tip">演示账号：admin / admin123。图形验证码点击图片刷新。</div>
+      <p class="zhang_admin_login_foot"><a href="../index.html">← 返回大麦网前台</a></p>
+    </section>
+  </main>
+
+  <script src="../js/zhang_common.js"></script>
+  <script src="../js/zhang_admin_login.js"></script>
+</body>
+</html>

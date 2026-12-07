@@ -1,0 +1,121 @@
+<!--
+姓名：张钧乔| 学号：24002100213 |
+时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>编辑演出 - 大麦网后台</title>
+  <link rel="stylesheet" href="../css/zhang_admin.css">
+</head>
+<body data-title="演出编辑">
+  <div class="zhang_admin_layout">
+    <aside class="zhang_admin_sidebar" id="zhang_admin_sidebar"></aside>
+    <div class="zhang_admin_main">
+      <header class="zhang_admin_topbar" id="zhang_admin_topbar"></header>
+
+      <main class="zhang_admin_content">
+        <div class="zhang_admin_panel">
+          <div class="zhang_admin_panel_head">
+            <h2 id="zhang_form_title">新增演出</h2>
+            <a class="zhang_admin_btn zhang_admin_btn_ghost zhang_admin_btn_sm" href="show-list.html">返回列表</a>
+          </div>
+          <div class="zhang_admin_panel_body">
+            <form class="zhang_admin_form" id="zhang_show_form" novalidate>
+              <div class="zhang_admin_form_item zhang_full">
+                <label for="zhang_form_show_title">演出标题</label>
+                <input class="zhang_admin_input" id="zhang_form_show_title" type="text" placeholder="请输入演出标题">
+              </div>
+
+              <div class="zhang_admin_form_item">
+                <label for="zhang_form_category">品类</label>
+                <select class="zhang_admin_input" id="zhang_form_category">
+                  <option value="演唱会">演唱会</option>
+                  <option value="话剧">话剧</option>
+                  <option value="音乐剧">音乐剧</option>
+                  <option value="儿童剧">儿童剧</option>
+                  <option value="音乐会">音乐会</option>
+                  <option value="展览">展览</option>
+                </select>
+              </div>
+              <div class="zhang_admin_form_item">
+                <label for="zhang_form_city">城市</label>
+                <input class="zhang_admin_input" id="zhang_form_city" type="text" placeholder="如：上海">
+              </div>
+
+              <div class="zhang_admin_form_item">
+                <label for="zhang_form_venue">场馆</label>
+                <input class="zhang_admin_input" id="zhang_form_venue" type="text" placeholder="如：上海大剧院">
+              </div>
+              <div class="zhang_admin_form_item">
+                <label for="zhang_form_time">演出时间</label>
+                <input class="zhang_admin_input" id="zhang_form_time" type="datetime-local">
+              </div>
+
+              <div class="zhang_admin_form_item">
+                <label for="zhang_form_min_price">最低票价（元）</label>
+                <input class="zhang_admin_input" id="zhang_form_min_price" type="number" min="0" step="1" placeholder="如：180">
+              </div>
+              <div class="zhang_admin_form_item">
+                <label for="zhang_form_max_price">最高票价（元）</label>
+                <input class="zhang_admin_input" id="zhang_form_max_price" type="number" min="0" step="1" placeholder="如：880">
+              </div>
+
+              <div class="zhang_admin_form_item">
+                <label for="zhang_form_artist">艺人 / 演出团体</label>
+                <input class="zhang_admin_input" id="zhang_form_artist" type="text" placeholder="如：上海话剧艺术中心">
+              </div>
+              <div class="zhang_admin_form_item">
+                <label for="zhang_form_tags">标签（逗号分隔）</label>
+                <input class="zhang_admin_input" id="zhang_form_tags" type="text" placeholder="如：经典,话剧,名著">
+              </div>
+
+              <div class="zhang_admin_form_item">
+                <label for="zhang_form_cover">封面图（本地图片）</label>
+                <select class="zhang_admin_input" id="zhang_form_cover">
+                  <option value="images/zhang_poster_1.jpg">zhang_poster_1.jpg（演唱会）</option>
+                  <option value="images/zhang_poster_2.jpg">zhang_poster_2.jpg（摇滚现场）</option>
+                  <option value="images/zhang_poster_3.jpg">zhang_poster_3.jpg（话剧舞台）</option>
+                  <option value="images/zhang_poster_4.jpg">zhang_poster_4.jpg（音乐剧）</option>
+                  <option value="images/zhang_poster_5.jpg">zhang_poster_5.jpg（儿童剧）</option>
+                  <option value="images/zhang_poster_6.jpg">zhang_poster_6.jpg（音乐会）</option>
+                  <option value="images/zhang_poster_7.jpg">zhang_poster_7.jpg（艺术展）</option>
+                  <option value="images/zhang_poster_8.jpg">zhang_poster_8.jpg（沉浸展）</option>
+                </select>
+              </div>
+              <div class="zhang_admin_form_item">
+                <label for="zhang_form_status">上架状态</label>
+                <select class="zhang_admin_input" id="zhang_form_status">
+                  <option value="1">上架</option>
+                  <option value="0">下架</option>
+                </select>
+              </div>
+
+              <div class="zhang_admin_form_item zhang_full">
+                <label for="zhang_form_desc">演出简介</label>
+                <textarea class="zhang_admin_textarea" id="zhang_form_desc" placeholder="请输入演出简介"></textarea>
+              </div>
+
+              <div class="zhang_admin_form_item zhang_full">
+                <label for="zhang_form_notice">购票须知（用中文分号「；」分隔多条）</label>
+                <textarea class="zhang_admin_textarea" id="zhang_form_notice" placeholder="如：请于开演前 60 分钟入场；演出票一经售出不退不换"></textarea>
+              </div>
+
+              <div class="zhang_admin_form_actions">
+                <button class="zhang_admin_btn zhang_admin_btn_primary" id="zhang_show_save" type="submit">保存演出</button>
+                <a class="zhang_admin_btn zhang_admin_btn_ghost" href="show-list.html">取消</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/zhang_common.js"></script>
+  <script src="../js/zhang_admin_common.js"></script>
+  <script src="../js/zhang_admin_show_edit.js"></script>
+</body>
+</html>
