@@ -133,6 +133,8 @@ button { cursor: pointer; border: none; background: none; }
   padding: 0 16px;
   border-radius: 18px;
   font-size: 13px;
+  white-space: nowrap;
+  flex: none;
   transition: background var(--zhang_transition);
 }
 .zhang_top_search button:hover { background: var(--zhang_red_dark); }
