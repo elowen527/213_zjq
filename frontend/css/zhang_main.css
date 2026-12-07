@@ -900,3 +900,71 @@ textarea.zhang_input { height: auto; padding: 12px 14px; resize: vertical; min-h
   .zhang_slide_content { left: 28px; right: 28px; }
   .zhang_ai_banner { flex-direction: column; align-items: flex-start; padding: 30px; }
 }
+
+/* ============ 首页分类演出区块（大麦网风格） ============ */
+.zhang_home_cat { margin-top: 46px; }
+.zhang_home_cat_loading { padding: 40px 0; text-align: center; color: var(--zhang_text_3); }
+.zhang_home_cat_head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 18px; }
+.zhang_home_cat_title { font-size: 24px; font-weight: 700; letter-spacing: 0.5px; }
+.zhang_home_cat_body { display: grid; grid-template-columns: 300px 1fr; gap: 24px; align-items: stretch; }
+
+.zhang_feature_card {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #1c1c22;
+  box-shadow: var(--zhang_shadow);
+}
+.zhang_feature_card > img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.zhang_feature_card:hover > img { transform: scale(1.04); }
+.zhang_feature_mask {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(12, 10, 16, 0) 38%, rgba(12, 10, 16, 0.55) 68%, rgba(12, 10, 16, 0.9) 100%);
+}
+.zhang_feature_info { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px; color: #fff; }
+.zhang_feature_title {
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 700;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.zhang_feature_meta { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; font-size: 12px; color: rgba(255, 255, 255, 0.78); }
+.zhang_feature_price { display: inline-block; margin-top: 10px; font-size: 18px; font-weight: 700; color: #fff; }
+
+.zhang_mini_grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 22px; align-content: start; }
+.zhang_mini_card { display: flex; gap: 12px; padding: 8px; border-radius: 10px; transition: background var(--zhang_transition), box-shadow var(--zhang_transition); }
+.zhang_mini_card:hover { background: #fff; box-shadow: var(--zhang_shadow); }
+.zhang_mini_cover { width: 84px; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 6px; flex: none; background: #eceef2; }
+.zhang_mini_info { display: flex; flex-direction: column; min-width: 0; }
+.zhang_mini_title {
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 600;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color var(--zhang_transition);
+}
+.zhang_mini_card:hover .zhang_mini_title { color: var(--zhang_red); }
+.zhang_mini_meta { margin-top: 4px; font-size: 12px; color: var(--zhang_text_3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zhang_mini_price { margin-top: auto; padding-top: 6px; font-size: 14px; font-weight: 700; color: var(--zhang_red); }
+
+@media (max-width: 1180px) {
+  .zhang_home_cat_body { grid-template-columns: 260px 1fr; gap: 20px; }
+  .zhang_mini_grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 900px) {
+  .zhang_home_cat_body { grid-template-columns: 1fr; }
+  .zhang_feature_card { aspect-ratio: 16 / 9; }
+  .zhang_mini_grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .zhang_mini_grid { grid-template-columns: 1fr; }
+}
