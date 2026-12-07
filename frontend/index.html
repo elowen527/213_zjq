@@ -9,6 +9,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>大麦网 - 演出票务平台 | 张钧乔 24002100213</title>
   <link rel="stylesheet" href="css/zhang_main.css">
+  <link rel="icon" type="image/png" href="images/zhang_app_icon.png">
 </head>
 <body data-page="index">
   <div id="zhang_header"></div>
@@ -19,7 +20,7 @@
         <canvas id="zhang_canvas_bg" class="zhang_canvas_bg zhang_canvas_hero"></canvas>
 
         <div class="zhang_slide zhang_active">
-          <img src="images/zhang_poster_2.jpg" alt="五月天跨年演唱会">
+          <img src="images/zhang_banner_1.jpg" alt="五月天跨年演唱会">
           <div class="zhang_slide_mask"></div>
           <div class="zhang_slide_content">
             <span class="zhang_slide_tag">跨年必看</span>
@@ -38,7 +39,7 @@
         </div>
 
         <div class="zhang_slide">
-          <img src="images/zhang_poster_4.jpg" alt="音乐剧剧院魅影">
+          <img src="images/zhang_banner_2.jpg" alt="音乐剧剧院魅影">
           <div class="zhang_slide_mask"></div>
           <div class="zhang_slide_content">
             <span class="zhang_slide_tag">经典音乐剧</span>
@@ -57,7 +58,7 @@
         </div>
 
         <div class="zhang_slide">
-          <img src="images/zhang_poster_8.jpg" alt="teamLab 沉浸展">
+          <img src="images/zhang_banner_3.jpg" alt="teamLab 沉浸展">
           <div class="zhang_slide_mask"></div>
           <div class="zhang_slide_content">
             <span class="zhang_slide_tag">沉浸式展览</span>
@@ -76,37 +77,37 @@
         </div>
 
         <button class="zhang_hero_arrow zhang_prev" id="zhang_hero_prev" aria-label="上一张">
-          <svg class="zhang_icon"><use href="images/zhang_icons.svg#zi_left"></use></svg>
+          <i class="zhang_icon zhang_iconfont zhang_zi_fanhuidingbu zhang_icon_rot270"></i>
         </button>
         <button class="zhang_hero_arrow zhang_next" id="zhang_hero_next" aria-label="下一张">
-          <svg class="zhang_icon"><use href="images/zhang_icons.svg#zi_right"></use></svg>
+          <i class="zhang_icon zhang_iconfont zhang_zi_fanhuidingbu zhang_icon_rot90"></i>
         </button>
         <div class="zhang_hero_dots" id="zhang_hero_dots"></div>
       </section>
 
       <section class="zhang_categories" id="zhang_categories">
         <a class="zhang_category" href="list.html?category=演唱会">
-          <span class="zhang_category_icon"><svg class="zhang_icon"><use href="images/zhang_icons.svg#zi_music"></use></svg></span>
+          <span class="zhang_category_icon"><i class="zhang_icon zhang_iconfont zhang_zi_yanchanghui"></i></span>
           <span class="zhang_category_info"><strong>演唱会</strong><small>热门巡演现场</small></span>
         </a>
         <a class="zhang_category" href="list.html?category=话剧">
-          <span class="zhang_category_icon"><svg class="zhang_icon"><use href="images/zhang_icons.svg#zi_theater"></use></svg></span>
+          <span class="zhang_category_icon"><i class="zhang_icon zhang_iconfont zhang_zi_tubiao-"></i></span>
           <span class="zhang_category_info"><strong>话剧</strong><small>经典与先锋</small></span>
         </a>
         <a class="zhang_category" href="list.html?category=音乐剧">
-          <span class="zhang_category_icon"><svg class="zhang_icon"><use href="images/zhang_icons.svg#zi_star"></use></svg></span>
+          <span class="zhang_category_icon"><i class="zhang_icon zhang_iconfont zhang_zi_shoucang"></i></span>
           <span class="zhang_category_info"><strong>音乐剧</strong><small>百老汇与法语</small></span>
         </a>
         <a class="zhang_category" href="list.html?category=儿童剧">
-          <span class="zhang_category_icon"><svg class="zhang_icon"><use href="images/zhang_icons.svg#zi_child"></use></svg></span>
+          <span class="zhang_category_icon"><i class="zhang_icon zhang_iconfont zhang_zi_touxiang"></i></span>
           <span class="zhang_category_info"><strong>儿童剧</strong><small>亲子欢乐时光</small></span>
         </a>
         <a class="zhang_category" href="list.html?category=音乐会">
-          <span class="zhang_category_icon"><svg class="zhang_icon"><use href="images/zhang_icons.svg#zi_piano"></use></svg></span>
+          <span class="zhang_category_icon"><i class="zhang_icon zhang_iconfont zhang_zi_yanchanghui"></i></span>
           <span class="zhang_category_info"><strong>音乐会</strong><small>交响与合唱</small></span>
         </a>
         <a class="zhang_category" href="list.html?category=展览">
-          <span class="zhang_category_icon"><svg class="zhang_icon"><use href="images/zhang_icons.svg#zi_art"></use></svg></span>
+          <span class="zhang_category_icon"><i class="zhang_icon zhang_iconfont zhang_zi_zhanpin111"></i></span>
           <span class="zhang_category_info"><strong>展览</strong><small>艺术与光影</small></span>
         </a>
       </section>
@@ -115,7 +116,7 @@
         <div class="zhang_section_head">
           <h2 class="zhang_section_title">热门演出<small>正在热卖中的演出</small></h2>
           <a class="zhang_section_more" href="list.html">查看全部
-            <svg class="zhang_icon"><use href="images/zhang_icons.svg#zi_arrow"></use></svg>
+            <i class="zhang_icon zhang_iconfont zhang_zi_fanhuidingbu zhang_icon_rot90"></i>
           </a>
         </div>
         <div class="zhang_show_grid" id="zhang_hot_grid"></div>
@@ -143,7 +144,7 @@
           <p>用一句自然语言描述需求，例如「周末想在上海看 300 元以内的演出」。助手会先从数据库筛选候选，再用内容相似度算法排序，最后由大模型生成可解释的推荐理由。</p>
         </div>
         <a class="zhang_btn" href="ai.html">
-          <svg class="zhang_icon"><use href="images/zhang_icons.svg#zi_ai"></use></svg>
+          <span class="zhang_ai_badge">AI</span>
           开始对话
         </a>
       </section>

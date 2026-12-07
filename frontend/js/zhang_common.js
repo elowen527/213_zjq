@@ -150,9 +150,52 @@
     return String(zhangNum);
   }
 
+  var zhangIconMap = {
+    search: 'sousuo',
+    user: 'touxiang',
+    users: 'touxiang',
+    heart: 'yidongduan_yishoucang',
+    ticket: 'dianzipiao',
+    location: 'dingwei',
+    arrow: 'fanhuidingbu',
+    left: 'fanhuidingbu',
+    right: 'fanhuidingbu',
+    close: 'guanbi',
+    seat: 'xuanzuo1',
+    clock: 'shijian',
+    calendar: 'shijian',
+    music: 'yanchanghui',
+    piano: 'yanchanghui',
+    show: 'yanchanghui',
+    theater: 'tubiao-',
+    star: 'shoucang',
+    child: 'touxiang',
+    art: 'zhanpin111',
+    order: 'dingdan',
+    dashboard: 'shezhi',
+    edit: 'shezhi',
+    trash: 'shanchu',
+    chart: 'icon_203_line',
+    plus: 'guanbi',
+    logout: 'fanhuidingbu'
+  };
+
+  var zhangIconModifier = {
+    arrow: 'zhang_icon_rot90',
+    left: 'zhang_icon_rot270',
+    right: 'zhang_icon_rot90',
+    plus: 'zhang_icon_rot45',
+    logout: 'zhang_icon_rot270'
+  };
+
   function zhangIcon(zhangName, zhangClass) {
-    return '<svg class="zhang_icon ' + (zhangClass || '') + '"><use href="/images/zhang_icons.svg#zi_' +
-      zhangName + '"></use></svg>';
+    if (zhangName === 'ai') {
+      return '<span class="zhang_ai_badge ' + (zhangClass || '') + '">AI</span>';
+    }
+    var zhangGlyph = zhangIconMap[zhangName] || 'sousuo';
+    var zhangModifier = zhangIconModifier[zhangName] || '';
+    return '<i class="zhang_icon zhang_iconfont zhang_zi_' + zhangGlyph + ' ' +
+      zhangModifier + ' ' + (zhangClass || '') + '"></i>';
   }
 
   function zhangDebounce(zhangFn, zhangDelay) {
@@ -335,7 +378,7 @@
     if (!zhangList || !zhangList.length) {
       zhangContainer.innerHTML =
         '<div class="zhang_empty zhang_empty_grid">' +
-          zhangIcon('ticket') + '<p>暂时没有符合条件的演出</p></div>';
+          '<img class="zhang_empty_img" src="/images/zhang_empty.jpeg" alt="暂无数据"><p>暂时没有符合条件的演出</p></div>';
       return;
     }
     zhangContainer.innerHTML = zhangList.map(zhangShowCardHtml).join('');
@@ -397,7 +440,7 @@
     var zhangBackTop = document.createElement('button');
     zhangBackTop.className = 'zhang_back_top';
     zhangBackTop.setAttribute('aria-label', '返回顶部');
-    zhangBackTop.innerHTML = '<svg class="zhang_icon zhang_icon_up"><use href="/images/zhang_icons.svg#zi_right"></use></svg>';
+    zhangBackTop.innerHTML = '<i class="zhang_icon zhang_iconfont zhang_zi_fanhuidingbu"></i>';
     zhangBackTop.addEventListener('click', function () {
       zhangWindow.scrollTo({ top: 0, behavior: 'smooth' });
     });

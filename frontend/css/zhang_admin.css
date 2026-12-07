@@ -1,5 +1,6 @@
 /* 姓名：张钧乔| 学号：24002100213 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash */
 /* 大麦网模仿项目 —— 后台管理样式 */
+@import url("zhang_iconfont.css");
 
 :root {
   --zhang_red: #ff2d51;
@@ -29,7 +30,7 @@ ul, ol { list-style: none; }
 img { display: block; max-width: 100%; }
 button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
 button { cursor: pointer; border: none; background: none; }
-.zhang_icon { width: 18px; height: 18px; flex: none; vertical-align: -3px; }
+.zhang_icon { font-size: 18px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; flex: none; vertical-align: -2px; }
 
 /* ============ 布局 ============ */
 .zhang_admin_layout { display: flex; min-height: 100vh; }
@@ -59,7 +60,7 @@ button { cursor: pointer; border: none; background: none; }
   font-size: 14px;
   transition: all var(--zhang_transition);
 }
-.zhang_admin_menu a .zhang_icon { width: 19px; height: 19px; }
+.zhang_admin_menu a .zhang_icon { font-size: 19px; }
 .zhang_admin_menu a:hover { background: rgba(255, 255, 255, 0.06); color: #fff; }
 .zhang_admin_menu a.zhang_active { background: var(--zhang_red); color: #fff; box-shadow: 0 8px 20px rgba(255, 45, 81, 0.3); }
 .zhang_admin_menu a.zhang_admin_back { margin-top: auto; }
@@ -104,7 +105,7 @@ button { cursor: pointer; border: none; background: none; }
   background: var(--zhang_red_soft); color: var(--zhang_red);
   display: flex; align-items: center; justify-content: center;
 }
-.zhang_admin_card .zhang_admin_card_icon .zhang_icon { width: 22px; height: 22px; }
+.zhang_admin_card .zhang_admin_card_icon .zhang_icon { font-size: 22px; }
 
 .zhang_admin_panel { background: #fff; border-radius: var(--zhang_radius); box-shadow: var(--zhang_shadow); margin-top: 20px; }
 .zhang_admin_panel_head { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; border-bottom: 1px solid var(--zhang_border); }
@@ -120,7 +121,7 @@ button { cursor: pointer; border: none; background: none; }
 /* ============ 工具栏 ============ */
 .zhang_admin_toolbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
 .zhang_admin_search { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--zhang_border); border-radius: 9px; padding: 0 12px; height: 40px; width: 280px; }
-.zhang_admin_search .zhang_icon { color: var(--zhang_text_3); width: 16px; height: 16px; }
+.zhang_admin_search .zhang_icon { color: var(--zhang_text_3); font-size: 16px; }
 .zhang_admin_search input { flex: 1; border: none; outline: none; background: transparent; }
 .zhang_admin_select { height: 40px; border: 1px solid var(--zhang_border); border-radius: 9px; padding: 0 12px; background: #fff; outline: none; }
 .zhang_admin_spacer { flex: 1; }

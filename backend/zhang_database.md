@@ -357,3 +357,35 @@ INSERT INTO `zhang_comment` (`zhang_user_id`, `zhang_show_id`, `zhang_content`, 
 
 
 ```
+
+## 2026-12-07 14:14:20
+
+将 20 条演出的封面从 `images/zhang_poster_1~8.jpg` 更新为「图片」文件夹素材复制后的本地封面（已执行，受影响 20 行）；`backend/data/zhang_init.sql` 中的 INSERT 值已同步修改。
+
+```sql
+USE zhang_damai;
+
+UPDATE zhang_show SET zhang_cover = CASE zhang_id
+  WHEN 1 THEN 'images/zhang_cover_music_1.jpeg'
+  WHEN 2 THEN 'images/zhang_cover_music_2.jpeg'
+  WHEN 3 THEN 'images/zhang_cover_music_3.jpeg'
+  WHEN 4 THEN 'images/zhang_cover_music_4.jpeg'
+  WHEN 5 THEN 'images/zhang_cover_music_5.jpeg'
+  WHEN 6 THEN 'images/zhang_cover_music_6.jpeg'
+  WHEN 7 THEN 'images/zhang_cover_drama_1.jpeg'
+  WHEN 8 THEN 'images/zhang_cover_drama_2.jpeg'
+  WHEN 9 THEN 'images/zhang_cover_drama_3.jpeg'
+  WHEN 10 THEN 'images/zhang_cover_musical_1.jpg'
+  WHEN 11 THEN 'images/zhang_cover_musical_2.jpeg'
+  WHEN 12 THEN 'images/zhang_cover_musical_3.jpeg'
+  WHEN 13 THEN 'images/zhang_cover_kids_1.png'
+  WHEN 14 THEN 'images/zhang_cover_kids_2.jpeg'
+  WHEN 15 THEN 'images/zhang_cover_kids_3.jpeg'
+  WHEN 16 THEN 'images/zhang_cover_concert_1.jpeg'
+  WHEN 17 THEN 'images/zhang_cover_concert_2.jpeg'
+  WHEN 18 THEN 'images/zhang_cover_concert_3.jpg'
+  WHEN 19 THEN 'images/zhang_cover_art_1.jpeg'
+  WHEN 20 THEN 'images/zhang_cover_art_2.jpg'
+END
+WHERE zhang_id BETWEEN 1 AND 20;
+```

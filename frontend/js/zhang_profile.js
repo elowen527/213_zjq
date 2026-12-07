@@ -83,7 +83,8 @@
     }
     var zhangList = zhangResult.data.list;
     if (!zhangList.length) {
-      zhangFavoriteList.innerHTML = '<div class="zhang_empty">' + zhangIcon('heart') +
+      zhangFavoriteList.innerHTML = '<div class="zhang_empty">' +
+        '<img class="zhang_empty_img" src="/images/zhang_empty.jpeg" alt="暂无收藏">' +
         '<p>还没有收藏演出，去<a class="zhang_text_btn" href="list.html">逛逛演出</a>吧</p></div>';
       return;
     }
@@ -128,14 +129,15 @@
     }
     var zhangList = zhangResult.data.list;
     if (!zhangList.length) {
-      zhangOrderList.innerHTML = '<div class="zhang_empty">' + zhangIcon('ticket') +
+      zhangOrderList.innerHTML = '<div class="zhang_empty">' +
+        '<img class="zhang_empty_img" src="/images/zhang_empty.jpeg" alt="暂无订单">' +
         '<p>还没有订单，去<a class="zhang_text_btn" href="list.html">选一场演出</a>吧</p></div>';
       return;
     }
     zhangOrderList.innerHTML = zhangList.map(function (zhangOrder) {
       return '<div class="zhang_mini_item">' +
         '<a class="zhang_mini_cover" href="detail.html?id=' + zhangOrder.showId + '">' +
-          '<img src="' + zhangEscapeHtml(zhangOrder.cover || 'images/zhang_poster_1.jpg') + '" alt="演出封面">' +
+          '<img src="' + zhangEscapeHtml(zhangOrder.cover || 'images/zhang_cover_music_1.jpeg') + '" alt="演出封面">' +
         '</a>' +
         '<div class="zhang_mini_body">' +
           '<h4><a href="detail.html?id=' + zhangOrder.showId + '">' + zhangEscapeHtml(zhangOrder.title || '演出已下架') + '</a></h4>' +
