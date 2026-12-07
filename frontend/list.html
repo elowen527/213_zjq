@@ -1,0 +1,57 @@
+<!--
+姓名：张钧乔| 学号：24002100213 |
+时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>全部演出 - 大麦网</title>
+  <link rel="stylesheet" href="css/zhang_main.css">
+</head>
+<body data-page="list">
+  <div id="zhang_header"></div>
+
+  <main class="zhang_page_main">
+    <div class="zhang_container">
+      <div class="zhang_crumb">
+        <a href="index.html">首页</a>
+        <span class="zhang_sep">/</span>
+        <span>全部演出</span>
+      </div>
+
+      <h1 class="zhang_page_title">全部演出<small>按城市、品类与时间挑选你的下一场现场</small></h1>
+
+      <section class="zhang_filter_bar">
+        <div class="zhang_filter_row">
+          <span class="zhang_filter_label">城市</span>
+          <div class="zhang_filter_options" id="zhang_city_options"></div>
+        </div>
+        <div class="zhang_filter_row">
+          <span class="zhang_filter_label">品类</span>
+          <div class="zhang_filter_options" id="zhang_category_options"></div>
+        </div>
+      </section>
+
+      <div class="zhang_toolbar">
+        <p class="zhang_toolbar_result" id="zhang_list_result">正在加载演出…</p>
+        <div class="zhang_sort_tabs" id="zhang_sort_tabs">
+          <button class="zhang_sort_tab zhang_active" data-sort="hot">综合</button>
+          <button class="zhang_sort_tab" data-sort="new">最新</button>
+          <button class="zhang_sort_tab" data-sort="time">时间</button>
+          <button class="zhang_sort_tab" data-sort="priceAsc">价格</button>
+        </div>
+      </div>
+
+      <div class="zhang_show_grid" id="zhang_list_grid"></div>
+      <div class="zhang_pagination" id="zhang_list_pagination"></div>
+    </div>
+  </main>
+
+  <div id="zhang_footer"></div>
+
+  <script src="js/zhang_common.js"></script>
+  <script src="js/zhang_list.js"></script>
+</body>
+</html>

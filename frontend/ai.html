@@ -1,0 +1,77 @@
+<!--
+姓名：张钧乔| 学号：24002100213 |
+时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 购票助手 - 大麦网</title>
+  <link rel="stylesheet" href="css/zhang_main.css">
+</head>
+<body data-page="ai">
+  <div id="zhang_header"></div>
+
+  <main class="zhang_page_main">
+    <div class="zhang_container">
+      <div class="zhang_crumb">
+        <a href="index.html">首页</a>
+        <span class="zhang_sep">/</span>
+        <span>AI 购票助手</span>
+      </div>
+
+      <div class="zhang_ai_layout">
+        <aside class="zhang_ai_side">
+          <div class="zhang_ai_side_card">
+            <h3><svg class="zhang_icon"><use href="images/zhang_icons.svg#zi_fire"></use></svg>试试这样问</h3>
+            <div class="zhang_ai_quick" id="zhang_ai_quick">
+              <button type="button" data-prompt="周末想在上海看 300 元以内的演出">周末上海 300 元以内</button>
+              <button type="button" data-prompt="推荐几场适合带孩子看的儿童剧">适合孩子的儿童剧</button>
+              <button type="button" data-prompt="北京有什么经典的摇滚演唱会">北京经典摇滚现场</button>
+              <button type="button" data-prompt="最近有什么沉浸式的艺术展览">沉浸式艺术展览</button>
+            </div>
+          </div>
+          <div class="zhang_ai_side_card">
+            <h3><svg class="zhang_icon"><use href="images/zhang_icons.svg#zi_chart"></use></svg>推荐流程</h3>
+            <p>① 解析城市 / 品类 / 预算<br>② 数据库筛选候选演出<br>③ 内容相似度算法排序 Top5<br>④ 大模型生成推荐理由<br>⑤ 校验演出 id 防止编造</p>
+          </div>
+          <div class="zhang_ai_side_card">
+            <h3><svg class="zhang_icon"><use href="images/zhang_icons.svg#zi_heart"></use></svg>温馨提示</h3>
+            <p>AI 推荐结果来自平台真实在售演出。若大模型服务不可用，会自动降级为算法推荐，保证可用。</p>
+          </div>
+        </aside>
+
+        <section class="zhang_ai_main">
+          <div class="zhang_chat_head">
+            <span class="zhang_bot_avatar"><svg class="zhang_icon"><use href="images/zhang_icons.svg#zi_ai"></use></svg></span>
+            <div>
+              <strong>大麦 AI 购票助手</strong>
+              <small>在线 · 基于数据库真实演出</small>
+            </div>
+          </div>
+
+          <div class="zhang_chat_body" id="zhang_chat_body">
+            <div class="zhang_msg zhang_bot">
+              <span class="zhang_msg_avatar">AI</span>
+              <div class="zhang_msg_bubble">
+                你好，我是大麦 AI 购票助手。告诉我你想看的城市、品类和预算，例如「上海 300 元以内的演唱会」，我会结合相似度算法为你推荐合适的演出。
+              </div>
+            </div>
+          </div>
+
+          <form class="zhang_chat_input" id="zhang_chat_form">
+            <input type="text" id="zhang_chat_input" placeholder="请输入你的购票需求，例如：北京 500 元以内的音乐剧" autocomplete="off">
+            <button type="submit" id="zhang_chat_submit">发送</button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div id="zhang_footer"></div>
+
+  <script src="js/zhang_common.js"></script>
+  <script src="js/zhang_ai.js"></script>
+</body>
+</html>

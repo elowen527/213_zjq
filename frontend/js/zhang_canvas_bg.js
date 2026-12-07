@@ -15,17 +15,19 @@
   var zhangParticles = [];
   var zhangWidth = 0;
   var zhangHeight = 0;
+  var zhangLocal = zhangCanvas.classList.contains('zhang_canvas_hero');
+  var zhangHost = zhangCanvas.parentElement;
   var zhangRatio = Math.min(window.devicePixelRatio || 1, 2);
   var zhangMouse = { x: null, y: null };
   var zhangLinkDistance = 130;
   var zhangAnimationId = null;
 
   /**
-   * 根据窗口尺寸调整画布
+   * 根据容器（首页为轮播容器，其余为窗口）调整画布
    */
   function zhangResize() {
-    zhangWidth = window.innerWidth;
-    zhangHeight = window.innerHeight;
+    zhangWidth = zhangLocal ? zhangHost.clientWidth : window.innerWidth;
+    zhangHeight = zhangLocal ? zhangHost.clientHeight : window.innerHeight;
     zhangCanvas.width = zhangWidth * zhangRatio;
     zhangCanvas.height = zhangHeight * zhangRatio;
     zhangCtx.setTransform(zhangRatio, 0, 0, zhangRatio, 0, 0);
@@ -128,8 +130,9 @@
   });
 
   window.addEventListener('mousemove', function (zhangEvent) {
-    zhangMouse.x = zhangEvent.clientX;
-    zhangMouse.y = zhangEvent.clientY;
+    var zhangRect = zhangLocal ? zhangHost.getBoundingClientRect() : { left: 0, top: 0 };
+    zhangMouse.x = zhangEvent.clientX - zhangRect.left;
+    zhangMouse.y = zhangEvent.clientY - zhangRect.top;
   });
 
   window.addEventListener('mouseout', function () {

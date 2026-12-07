@@ -1,0 +1,113 @@
+<!--
+姓名：张钧乔| 学号：24002100213 |
+时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>关于我们 - 大麦网</title>
+  <link rel="stylesheet" href="css/zhang_main.css">
+</head>
+<body data-page="about">
+  <div id="zhang_header"></div>
+
+  <main class="zhang_page_main">
+    <div class="zhang_container">
+      <div class="zhang_crumb">
+        <a href="index.html">首页</a>
+        <span class="zhang_sep">/</span>
+        <span>关于我们</span>
+      </div>
+
+      <section class="zhang_about_hero">
+        <h1>关于大麦网演出票务平台（模仿）</h1>
+        <p>本项目是《高级网页设计 I》三级项目，以 PC 端大麦网为模仿对象，使用原生 HTML5 / CSS3 / JavaScript 与 Express + MySQL 实现一个完整的演出票务网站，并加入 AI 购票助手与内容相似度推荐算法。</p>
+      </section>
+
+      <section class="zhang_section">
+        <div class="zhang_section_head">
+          <h2 class="zhang_section_title">项目亮点<small>课程要求之外的扩展能力</small></h2>
+        </div>
+        <div class="zhang_about_grid">
+          <article class="zhang_about_card">
+            <span class="zhang_about_icon"><svg class="zhang_icon"><use href="images/zhang_icons.svg#zi_chart"></use></svg></span>
+            <h3>内容相似度推荐</h3>
+            <p>按同品类 0.35、同城市 0.25、标签 Jaccard 0.25、价格接近度 0.10、时间接近度 0.05 加权评分，并返回可解释理由。</p>
+          </article>
+          <article class="zhang_about_card">
+            <span class="zhang_about_icon"><svg class="zhang_icon"><use href="images/zhang_icons.svg#zi_ai"></use></svg></span>
+            <h3>AI 购票助手</h3>
+            <p>自然语言解析城市、品类与预算，后端检索候选并排序，再调用大模型生成推荐，最后校验演出 id 防止编造。</p>
+          </article>
+          <article class="zhang_about_card">
+            <span class="zhang_about_icon"><svg class="zhang_icon"><use href="images/zhang_icons.svg#zi_seat"></use></svg></span>
+            <h3>Canvas 在线选座</h3>
+            <p>使用 Canvas 绘制座位图，支持选座高亮、已售座位不可选、实时计算总价并直接创建订单。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="zhang_section">
+        <div class="zhang_section_head">
+          <h2 class="zhang_section_title">购票流程<small>四步完成一次购票</small></h2>
+        </div>
+        <div class="zhang_steps">
+          <article class="zhang_step">
+            <span class="zhang_step_index">01</span>
+            <h4>浏览与筛选</h4>
+            <p>在首页或列表页按城市、品类、时间与价格挑选演出。</p>
+          </article>
+          <article class="zhang_step">
+            <span class="zhang_step_index">02</span>
+            <h4>选择场次</h4>
+            <p>进入详情页查看演出介绍、购票须知与观众评论，选择场次。</p>
+          </article>
+          <article class="zhang_step">
+            <span class="zhang_step_index">03</span>
+            <h4>在线选座</h4>
+            <p>在座位图中选择座位，系统实时计算总价并生成订单。</p>
+          </article>
+          <article class="zhang_step">
+            <span class="zhang_step_index">04</span>
+            <h4>管理订单</h4>
+            <p>在个人中心查看收藏与订单，待支付订单可以随时取消。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="zhang_section" id="tech">
+        <div class="zhang_section_head">
+          <h2 class="zhang_section_title">技术架构<small>前后端分离 · 本地资源</small></h2>
+        </div>
+        <div class="zhang_info_card">
+          <div class="zhang_info_row"><span>前端</span><span>原生 HTML5 + CSS3 + ES6+，无框架、无 CDN；本地 ECharts 与本地 SVG 图标</span></div>
+          <div class="zhang_info_row"><span>后端</span><span>Node.js + Express，RESTful 接口，MVC 分层，端口 9213</span></div>
+          <div class="zhang_info_row"><span>数据库</span><span>MySQL 8，连接池访问，演出 / 场次 / 订单 / 收藏 / 评论 / 用户等数据表</span></div>
+          <div class="zhang_info_row"><span>鉴权</span><span>bcrypt 密码哈希 + JWT Token，服务端 SVG 图形验证码</span></div>
+          <div class="zhang_info_row"><span>扩展技术</span><span>内容相似度推荐、Canvas 选座、搜索联想与 localStorage 历史</span></div>
+          <div class="zhang_info_row"><span>大模型</span><span>后端代理 SiliconFlow DeepSeek，密钥仅保存在 backend/.env</span></div>
+        </div>
+      </section>
+
+      <section class="zhang_section">
+        <div class="zhang_section_head">
+          <h2 class="zhang_section_title">项目信息<small>课程与作者</small></h2>
+        </div>
+        <div class="zhang_info_card">
+          <div class="zhang_info_row"><span>课程</span><span>高级网页设计 I · 三级项目</span></div>
+          <div class="zhang_info_row"><span>作者</span><span>张钧乔 · 24002100213</span></div>
+          <div class="zhang_info_row"><span>选题</span><span>大麦网演出票务平台（PC 端）的模仿与制作——带 AI 购票助手与内容相似度推荐算法</span></div>
+          <div class="zhang_info_row"><span>GitHub</span><span><a class="zhang_text_btn" href="https://github.com/elowen527/213_zjq" target="_blank" rel="noopener">https://github.com/elowen527/213_zjq</a></span></div>
+          <div class="zhang_info_row"><span>声明</span><span>本项目仅用于课程学习，页面与数据均为练习用途。</span></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="zhang_footer"></div>
+
+  <script src="js/zhang_common.js"></script>
+</body>
+</html>

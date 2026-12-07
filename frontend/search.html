@@ -1,0 +1,47 @@
+<!--
+姓名：张钧乔| 学号：24002100213 |
+时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>搜索演出 - 大麦网</title>
+  <link rel="stylesheet" href="css/zhang_main.css">
+</head>
+<body data-page="search">
+  <div id="zhang_header"></div>
+
+  <main class="zhang_page_main">
+    <div class="zhang_container">
+      <div class="zhang_search_wrap">
+        <form class="zhang_search_big" id="zhang_search_form">
+          <svg class="zhang_icon"><use href="images/zhang_icons.svg#zi_search"></use></svg>
+          <input type="text" id="zhang_search_input" placeholder="搜索演出、艺人、场馆，如：话剧、周深、上海" autocomplete="off">
+          <button type="submit">搜索</button>
+        </form>
+        <div class="zhang_suggest" id="zhang_suggest"></div>
+      </div>
+
+      <div class="zhang_search_history_head" id="zhang_history_head">
+        <span>搜索历史</span>
+        <button type="button" id="zhang_history_clear">清空</button>
+      </div>
+      <div class="zhang_search_history" id="zhang_history"></div>
+
+      <div class="zhang_toolbar">
+        <p class="zhang_toolbar_result" id="zhang_search_result">热门推荐</p>
+      </div>
+
+      <div class="zhang_show_grid" id="zhang_search_grid"></div>
+      <div class="zhang_pagination" id="zhang_search_pager"></div>
+    </div>
+  </main>
+
+  <div id="zhang_footer"></div>
+
+  <script src="js/zhang_common.js"></script>
+  <script src="js/zhang_search.js"></script>
+</body>
+</html>
