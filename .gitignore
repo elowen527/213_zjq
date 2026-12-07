@@ -5,3 +5,11 @@ node_modules/
 *.log
 .DS_Store
 .screenshots/
+
+# 课程与设计素材（不进入提交包）
+.trae/
+.trae-html-share-packages/
+*.doc
+*.docx
+图片/
+font_*/
