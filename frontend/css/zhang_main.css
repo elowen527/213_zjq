@@ -528,6 +528,20 @@ button { cursor: pointer; border: none; background: none; }
 .zhang_detail_panel { background: #fff; border-radius: 20px; padding: 30px; box-shadow: var(--zhang_shadow); margin-top: 24px; }
 .zhang_detail_panel h3 { font-size: 19px; margin-bottom: 16px; padding-left: 12px; border-left: 4px solid var(--zhang_red); line-height: 1.2; }
 .zhang_detail_panel p { color: var(--zhang_text_2); line-height: 2; margin-bottom: 10px; }
+.zhang_still_grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.zhang_still { position: relative; border-radius: 12px; overflow: hidden; background: #eceef2; }
+.zhang_still img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; transition: transform var(--zhang_transition); }
+.zhang_still:hover img { transform: scale(1.05); }
+.zhang_still figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 22px 14px 10px;
+  color: #fff;
+  font-size: 13px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.55));
+}
 .zhang_session_list { display: flex; flex-wrap: wrap; gap: 12px; }
 .zhang_session {
   border: 1px solid var(--zhang_border);
@@ -873,6 +887,7 @@ textarea.zhang_input { height: auto; padding: 12px 14px; resize: vertical; min-h
   .zhang_topbar_inner { flex-wrap: wrap; height: auto; padding: 10px 0; }
   .zhang_detail_head { flex-direction: column; }
   .zhang_detail_poster { width: 100%; aspect-ratio: 16 / 9; }
+  .zhang_still_grid { grid-template-columns: 1fr; }
   .zhang_profile_layout, .zhang_ai_layout { flex-direction: column; }
   .zhang_profile_aside, .zhang_ai_side { width: 100%; }
   .zhang_footer_top { flex-direction: column; }

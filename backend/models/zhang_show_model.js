@@ -113,6 +113,18 @@ async function zhangGetComments(zhangShowId) {
 }
 
 /**
+ * 某演出的剧照
+ */
+async function zhangGetStills(zhangShowId) {
+  const [zhangRows] = await zhangPool.query(
+    'SELECT zhang_image AS image, zhang_caption AS caption, zhang_sort AS sort ' +
+    'FROM zhang_show_still WHERE zhang_show_id = ? ORDER BY zhang_sort ASC, zhang_id ASC',
+    [zhangShowId]
+  );
+  return zhangRows;
+}
+
+/**
  * 品类及数量
  */
 async function zhangGetCategories() {
@@ -198,6 +210,7 @@ module.exports = {
   zhangGetShowList,
   zhangGetShowDetail,
   zhangGetSessions,
+  zhangGetStills,
   zhangGetComments,
   zhangGetCategories,
   zhangGetCities,

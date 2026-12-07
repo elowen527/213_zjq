@@ -9,6 +9,7 @@
   var zhangShowId = Number(zhangGetQuery('id'));
   var zhangShow = null;
   var zhangSessions = [];
+  var zhangStills = [];
   var zhangActiveSession = null;
   var zhangFavorited = false;
   var zhangSeatSelected = {};
@@ -38,6 +39,7 @@
     }
 
     zhangShow = zhangResult.data.show;
+    zhangStills = zhangResult.data.stills || [];
     zhangSessions = zhangResult.data.sessions.filter(function (zhangItem) {
       return Number(zhangItem.stock) > 0 && Number(zhangItem.status) === 1;
     });
@@ -73,6 +75,7 @@
 
     zhangUpdatePrice();
     document.getElementById('zhang_detail_desc').textContent = zhangShow.description || '暂无演出介绍。';
+    zhangRenderStills();
 
     var zhangNoticeList = String(zhangShow.notice || '').split('；').filter(Boolean);
     document.getElementById('zhang_detail_notice').innerHTML = zhangNoticeList.map(function (zhangText) {
@@ -123,6 +126,21 @@
         '</div>';
       }).join('');
     }
+  }
+
+  function zhangRenderStills() {
+    var zhangBox = document.getElementById('zhang_still_grid');
+    if (!zhangStills.length) {
+      zhangBox.innerHTML = '<div class="zhang_empty"><p>暂无剧照</p></div>';
+      return;
+    }
+    zhangBox.innerHTML = zhangStills.map(function (zhangStill, zhangIndex) {
+      return '<figure class="zhang_still">' +
+        '<img src="' + zhangEscapeHtml(zhangStill.image) + '" alt="' +
+          zhangEscapeHtml(zhangShow.title) + ' 剧照 ' + (zhangIndex + 1) + '" loading="lazy">' +
+        '<figcaption>' + zhangEscapeHtml(zhangStill.caption || '演出剧照') + '</figcaption>' +
+      '</figure>';
+    }).join('');
   }
 
   function zhangUpdatePrice() {

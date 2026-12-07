@@ -421,3 +421,95 @@ UPDATE zhang_show SET zhang_cover = CASE zhang_id
 END
 WHERE zhang_id BETWEEN 1 AND 20;
 ```
+
+
+## 2026-12-07 15:40:00 演出封面去场馆化与剧照表
+
+需求：每个详情页展示对应剧照；封面不使用场馆照片，场馆照片归入剧照。
+
+```sql
+-- 2026-12-07 更新演出封面（去除场馆图，改用宣传剧照）
+UPDATE `zhang_show` SET `zhang_cover` = 'images/zhang_cover_band_1.jpg' WHERE `zhang_id` = 2;
+UPDATE `zhang_show` SET `zhang_cover` = 'images/zhang_cover_singer_3.jpg' WHERE `zhang_id` = 3;
+UPDATE `zhang_show` SET `zhang_cover` = 'images/zhang_cover_musical_5.jpg' WHERE `zhang_id` = 10;
+UPDATE `zhang_show` SET `zhang_cover` = 'images/zhang_cover_musical_6.jpg' WHERE `zhang_id` = 12;
+UPDATE `zhang_show` SET `zhang_cover` = 'images/zhang_cover_kids_6.jpg' WHERE `zhang_id` = 15;
+UPDATE `zhang_show` SET `zhang_cover` = 'images/zhang_cover_concert_6.jpg' WHERE `zhang_id` = 16;
+UPDATE `zhang_show` SET `zhang_cover` = 'images/zhang_cover_concert_7.jpg' WHERE `zhang_id` = 17;
+UPDATE `zhang_show` SET `zhang_cover` = 'images/zhang_cover_concert_8.jpg' WHERE `zhang_id` = 18;
+UPDATE `zhang_show` SET `zhang_cover` = 'images/zhang_cover_art_4.jpg' WHERE `zhang_id` = 19;
+
+-- 演出剧照表：每场演出 3 张（2 张舞台剧照 + 1 张场馆实景）
+CREATE TABLE IF NOT EXISTS `zhang_show_still` (
+  `zhang_id` int NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `zhang_show_id` int NOT NULL COMMENT '演出 id',
+  `zhang_image` varchar(300) NOT NULL DEFAULT '' COMMENT '剧照路径',
+  `zhang_caption` varchar(50) NOT NULL DEFAULT '' COMMENT '图片说明',
+  `zhang_sort` tinyint NOT NULL DEFAULT 0 COMMENT '排序',
+  `zhang_created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  PRIMARY KEY (`zhang_id`),
+  KEY `zhang_show_id` (`zhang_show_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='演出剧照';
+
+INSERT INTO `zhang_show_still` (`zhang_show_id`, `zhang_image`, `zhang_caption`, `zhang_sort`) VALUES
+(1, 'images/zhang_still_music_2.jpg', '演出现场', 1),
+(1, 'images/zhang_still_music_7.jpg', '主唱现场', 2),
+(1, 'images/zhang_still_venue_music_2.jpg', '场馆实景', 3),
+(2, 'images/zhang_still_music_3.jpg', '乐队现场', 1),
+(2, 'images/zhang_still_music_4.jpg', '舞台演出', 2),
+(2, 'images/zhang_still_venue_music_1.jpg', '场馆实景', 3),
+(3, 'images/zhang_still_music_7.jpg', '演唱现场', 1),
+(3, 'images/zhang_still_music_2.jpg', '舞台灯光', 2),
+(3, 'images/zhang_still_venue_music_1.jpg', '场馆实景', 3),
+(4, 'images/zhang_still_music_4.jpg', '舞台演出', 1),
+(4, 'images/zhang_still_music_5.jpg', '歌手现场', 2),
+(4, 'images/zhang_still_venue_stadium_1.jpg', '场馆实景', 3),
+(5, 'images/zhang_still_music_2.jpg', '演出现场', 1),
+(5, 'images/zhang_still_music_1.jpg', '乐队现场', 2),
+(5, 'images/zhang_still_venue_stadium_2.jpg', '场馆实景', 3),
+(6, 'images/zhang_still_music_1.jpg', '乐队现场', 1),
+(6, 'images/zhang_still_music_3.jpg', '摇滚现场', 2),
+(6, 'images/zhang_still_venue_theatre_6.jpg', '场馆实景', 3),
+(7, 'images/zhang_still_drama_2.jpg', '舞台剧照', 1),
+(7, 'images/zhang_still_drama_4.jpg', '舞台剧照', 2),
+(7, 'images/zhang_still_venue_theatre_1.jpg', '场馆实景', 3),
+(8, 'images/zhang_still_drama_5.jpg', '舞台剧照', 1),
+(8, 'images/zhang_still_drama_3.jpg', '舞台剧照', 2),
+(8, 'images/zhang_still_venue_theatre_2.jpg', '场馆实景', 3),
+(9, 'images/zhang_still_drama_7.jpg', '舞台剧照', 1),
+(9, 'images/zhang_still_drama_6.jpg', '舞台剧照', 2),
+(9, 'images/zhang_still_venue_theatre_5.jpg', '场馆实景', 3),
+(10, 'images/zhang_still_drama_1.jpg', '舞台剧照', 1),
+(10, 'images/zhang_still_drama_5.jpg', '舞台剧照', 2),
+(10, 'images/zhang_still_venue_theatre_4.jpg', '场馆实景', 3),
+(11, 'images/zhang_still_drama_4.jpg', '舞台剧照', 1),
+(11, 'images/zhang_still_drama_7.jpg', '舞台剧照', 2),
+(11, 'images/zhang_still_venue_theatre_3.jpg', '场馆实景', 3),
+(12, 'images/zhang_still_drama_2.jpg', '舞台剧照', 1),
+(12, 'images/zhang_still_drama_6.jpg', '舞台剧照', 2),
+(12, 'images/zhang_still_venue_theatre_5.jpg', '场馆实景', 3),
+(13, 'images/zhang_still_kids_1.jpg', '舞台剧照', 1),
+(13, 'images/zhang_still_kids_4.jpg', '舞台剧照', 2),
+(13, 'images/zhang_still_venue_kids_4.jpg', '场馆实景', 3),
+(14, 'images/zhang_still_kids_2.jpg', '舞台剧照', 1),
+(14, 'images/zhang_still_kids_5.jpg', '舞台剧照', 2),
+(14, 'images/zhang_still_venue_kids_2.jpg', '场馆实景', 3),
+(15, 'images/zhang_still_kids_1.jpg', '舞台剧照', 1),
+(15, 'images/zhang_still_kids_5.jpg', '舞台剧照', 2),
+(15, 'images/zhang_still_venue_kids_1.jpg', '场馆实景', 3),
+(16, 'images/zhang_still_music_4.jpg', '乐团演奏', 1),
+(16, 'images/zhang_still_music_2.jpg', '舞台现场', 2),
+(16, 'images/zhang_still_venue_theatre_3.jpg', '场馆实景', 3),
+(17, 'images/zhang_still_music_2.jpg', '舞台现场', 1),
+(17, 'images/zhang_still_music_6.jpg', '乐团演奏', 2),
+(17, 'images/zhang_still_venue_theatre_1.jpg', '场馆实景', 3),
+(18, 'images/zhang_still_music_6.jpg', '乐团演奏', 1),
+(18, 'images/zhang_still_music_4.jpg', '舞台现场', 2),
+(18, 'images/zhang_still_venue_music_4.jpg', '场馆实景', 3),
+(19, 'images/zhang_still_art_1.jpg', '展览现场', 1),
+(19, 'images/zhang_still_art_2.jpg', '沉浸光影', 2),
+(19, 'images/zhang_still_venue_art_1.jpg', '场馆实景', 3),
+(20, 'images/zhang_still_art_2.jpg', '沉浸光影', 1),
+(20, 'images/zhang_still_art_3.jpg', '互动装置', 2),
+(20, 'images/zhang_still_venue_art_2.jpg', '场馆实景', 3);
+```

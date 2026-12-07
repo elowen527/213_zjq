@@ -43,9 +43,10 @@ async function zhangShowDetail(zhangReq, zhangRes) {
     if (!zhangShow) {
       return zhangFail(zhangRes, '演出不存在或已下架');
     }
-    const [zhangSessions, zhangComments] = await Promise.all([
+    const [zhangSessions, zhangComments, zhangStills] = await Promise.all([
       zhangShowModel.zhangGetSessions(zhangId),
-      zhangShowModel.zhangGetComments(zhangId)
+      zhangShowModel.zhangGetComments(zhangId),
+      zhangShowModel.zhangGetStills(zhangId)
     ]);
     zhangShowModel.zhangIncrementView(zhangId).catch(function () {
       /* 浏览量统计失败不影响详情返回 */
@@ -53,7 +54,7 @@ async function zhangShowDetail(zhangReq, zhangRes) {
     zhangRes.json({
       code: 0,
       msg: '获取演出详情成功',
-      data: { show: zhangShow, sessions: zhangSessions, comments: zhangComments }
+      data: { show: zhangShow, sessions: zhangSessions, comments: zhangComments, stills: zhangStills }
     });
   } catch (zhangError) {
     console.error('获取演出详情失败：', zhangError.message);
