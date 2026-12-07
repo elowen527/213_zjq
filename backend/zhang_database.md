@@ -513,3 +513,12 @@ INSERT INTO `zhang_show_still` (`zhang_show_id`, `zhang_image`, `zhang_caption`,
 (20, 'images/zhang_still_art_3.jpg', '互动装置', 2),
 (20, 'images/zhang_still_venue_art_2.jpg', '场馆实景', 3);
 ```
+
+## 2026-12-07 16:10:00 交换林俊杰与薛之谦演出封面
+
+封面互换，图片文件不变：演出 id=3（林俊杰 JJ20 广州站）改用音乐节舞台图，id=4（薛之谦 天外来物 成都站）改用歌手特写图。
+
+```sql
+UPDATE `zhang_show` SET `zhang_cover` = 'images/zhang_cover_music_3.jpeg' WHERE `zhang_id` = 3;
+UPDATE `zhang_show` SET `zhang_cover` = 'images/zhang_cover_singer_3.jpg' WHERE `zhang_id` = 4;
+```
