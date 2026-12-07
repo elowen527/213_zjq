@@ -41,3 +41,24 @@
 .zhang_zi_icon_203_line:before { content: "\e6ba"; }
 .zhang_zi_guanbi:before { content: "\e61e"; }
 .zhang_zi_yanchanghui:before { content: "\e792"; }
+
+/* AI 机器人图标（来源：font_AItubiao，已复制为 zhang_ai_icon.*） */
+@font-face {
+  font-family: "zhang_ai_icon";
+  src: url("../fonts/zhang_ai_icon.woff2") format("woff2"),
+       url("../fonts/zhang_ai_icon.woff") format("woff"),
+       url("../fonts/zhang_ai_icon.ttf") format("truetype");
+  font-display: swap;
+}
+
+.zhang_ai_robot {
+  font-family: "zhang_ai_icon" !important;
+  font-style: normal;
+  font-weight: normal;
+  line-height: 1;
+  display: inline-block;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.zhang_ai_robot:before { content: "\e7b5"; }

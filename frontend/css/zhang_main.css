@@ -49,18 +49,18 @@ button { cursor: pointer; border: none; background: none; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 26px;
-  height: 18px;
-  padding: 0 6px;
-  border-radius: 9px;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
   background: linear-gradient(135deg, #ff2d51, #ff7aa0);
   color: #fff;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
   line-height: 1;
-  vertical-align: -3px;
+  vertical-align: -4px;
 }
+.zhang_ai_badge .zhang_ai_robot { font-size: 13px; color: #fff; }
+.zhang_about_card .zhang_ai_badge { width: 26px; height: 26px; border-radius: 8px; }
+.zhang_about_card .zhang_ai_badge .zhang_ai_robot { font-size: 16px; }
+.zhang_chat_head .zhang_bot_avatar .zhang_ai_robot { font-size: 22px; color: #fff; }
 
 /* ============ 顶部导航 ============ */
 .zhang_topbar {

@@ -190,7 +190,8 @@
 
   function zhangIcon(zhangName, zhangClass) {
     if (zhangName === 'ai') {
-      return '<span class="zhang_ai_badge ' + (zhangClass || '') + '">AI</span>';
+      return '<span class="zhang_ai_badge ' + (zhangClass || '') +
+        '" aria-label="AI 助手"><i class="zhang_ai_robot" aria-hidden="true"></i></span>';
     }
     var zhangGlyph = zhangIconMap[zhangName] || 'sousuo';
     var zhangModifier = zhangIconModifier[zhangName] || '';
