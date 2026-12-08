@@ -280,7 +280,7 @@
         '</nav>' +
         '<form class="zhang_top_search" id="zhang_header_search">' +
           zhangIcon('search') +
-          '<input type="text" name="kw" placeholder="搜索演出、艺人、场馆" autocomplete="off">' +
+          '<input type="text" name="kw" placeholder="搜索演出、艺人" autocomplete="off">' +
           '<button type="submit">搜索</button>' +
         '</form>' +
         '<div class="zhang_user_area">' + zhangUserHtml + '</div>' +
