@@ -278,6 +278,13 @@ button { cursor: pointer; border: none; background: none; }
 .zhang_hero_arrow:hover { background: var(--zhang_red); }
 .zhang_hero_arrow.zhang_prev { left: 18px; }
 .zhang_hero_arrow.zhang_next { right: 18px; }
+.zhang_hero_arrow {
+  font-family: Arial, "Helvetica Neue", sans-serif;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1;
+}
+.zhang_hero_arrow_char { transform: translateY(-1px); }
 .zhang_hero_dots {
   position: absolute;
   left: 56px;
@@ -857,25 +864,27 @@ textarea.zhang_input { height: auto; padding: 12px 14px; resize: vertical; min-h
 /* ============ 返回顶部 ============ */
 .zhang_back_top {
   position: fixed;
-  right: 28px;
-  bottom: 36px;
+  right: 22px;
+  top: 50%;
+  bottom: auto;
   width: 46px;
   height: 46px;
   border-radius: 50%;
-  background: #fff;
-  color: var(--zhang_text_2);
-  box-shadow: 0 8px 24px rgba(20, 20, 30, 0.16);
+  background: var(--zhang_red);
+  color: #fff;
+  box-shadow: 0 10px 26px rgba(255, 45, 81, 0.32);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 90;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(10px);
+  transform: translateY(calc(-50% + 12px));
   transition: all var(--zhang_transition);
 }
-.zhang_back_top.zhang_show { opacity: 1; visibility: visible; transform: translateY(0); }
-.zhang_back_top:hover { background: var(--zhang_red); color: #fff; }
+.zhang_back_top.zhang_show { opacity: 1; visibility: visible; transform: translateY(-50%); }
+.zhang_back_top:hover { background: var(--zhang_red_dark); transform: translateY(-50%) scale(1.06); }
+.zhang_back_top .zhang_icon { font-size: 20px; }
 
 /* ============ 响应式基础 ============ */
 @media (max-width: 1180px) {
@@ -1027,6 +1036,7 @@ textarea.zhang_input { height: auto; padding: 12px 14px; resize: vertical; min-h
   }
   .zhang_mini_card { height: auto; align-items: center; }
   .zhang_home_mini_cover { width: 84px; height: 112px; }
+  .zhang_back_top { right: 12px; width: 40px; height: 40px; }
 }
 @media (max-width: 560px) {
   .zhang_mini_grid { grid-template-columns: 1fr; }

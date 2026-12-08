@@ -452,7 +452,7 @@
       if (zhangTopbar) {
         zhangTopbar.classList.toggle('zhang_scrolled', zhangScrollTop > 10);
       }
-      zhangBackTop.classList.toggle('zhang_show', zhangScrollTop > 420);
+      zhangBackTop.classList.toggle('zhang_show', zhangScrollTop > 200);
     });
   }
 
