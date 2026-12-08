@@ -902,10 +902,39 @@ textarea.zhang_input { height: auto; padding: 12px 14px; resize: vertical; min-h
 }
 
 /* ============ 首页分类演出区块（大麦网风格） ============ */
-.zhang_home_cat { margin-top: 46px; }
+.zhang_home_cat {
+  margin-top: 28px;
+  padding: 22px 24px 24px;
+  background: #fff;
+  border: 1px solid var(--zhang_border);
+  border-radius: 18px;
+  box-shadow: 0 2px 12px rgba(23, 24, 35, 0.04);
+}
+.zhang_home_cat:first-child { margin-top: 8px; }
 .zhang_home_cat_loading { padding: 40px 0; text-align: center; color: var(--zhang_text_3); }
-.zhang_home_cat_head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 18px; }
-.zhang_home_cat_title { font-size: 24px; font-weight: 700; letter-spacing: 0.5px; }
+.zhang_home_cat_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #f1f2f5;
+}
+.zhang_home_cat_title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.zhang_home_cat_title::before {
+  content: "";
+  width: 4px;
+  height: 20px;
+  border-radius: 2px;
+  background: var(--zhang_red);
+}
 .zhang_home_cat_body { display: grid; grid-template-columns: 300px 1fr; gap: 24px; align-items: stretch; }
 
 .zhang_feature_card {
@@ -957,7 +986,7 @@ textarea.zhang_input { height: auto; padding: 12px 14px; resize: vertical; min-h
   overflow: hidden;
   transition: background var(--zhang_transition), box-shadow var(--zhang_transition);
 }
-.zhang_mini_card:hover { background: #fff; box-shadow: var(--zhang_shadow); }
+.zhang_mini_card:hover { background: #f7f7fa; box-shadow: 0 6px 18px rgba(23, 24, 35, 0.06); }
 .zhang_home_mini_cover {
   width: 84px;
   height: clamp(112px, 9.5vw, 138px);
@@ -986,6 +1015,8 @@ textarea.zhang_input { height: auto; padding: 12px 14px; resize: vertical; min-h
   .zhang_home_cat_body { grid-template-columns: 260px 1fr; gap: 20px; }
 }
 @media (max-width: 900px) {
+  .zhang_home_cat { margin-top: 20px; padding: 16px 14px 18px; border-radius: 14px; }
+  .zhang_home_cat_title { font-size: 20px; }
   .zhang_home_cat_body { grid-template-columns: 1fr; }
   .zhang_feature_card { aspect-ratio: 16 / 9; }
   .zhang_mini_grid {
