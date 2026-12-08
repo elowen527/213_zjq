@@ -7,6 +7,7 @@ const zhangShowModel = require('../models/zhang_show_model');
 const zhangOrderModel = require('../models/zhang_order_model');
 const zhangUserModel = require('../models/zhang_user_model');
 const zhangStatModel = require('../models/zhang_stat_model');
+const bcrypt = require('bcryptjs');
 
 const zhangOrderStatusList = ['待支付', '已支付', '已取消'];
 
@@ -189,6 +190,50 @@ async function zhangAdminOrderList(zhangReq, zhangRes) {
 }
 
 /**
+ * POST /api/admin/order  后台新增订单
+ */
+async function zhangAdminCreateOrder(zhangReq, zhangRes) {
+  const zhangBody = zhangReq.body || {};
+  const zhangUserId = Number(zhangBody.userId);
+  const zhangShowId = Number(zhangBody.showId);
+  const zhangSessionId = Number(zhangBody.sessionId);
+  const zhangQuantity = Number(zhangBody.quantity);
+  if (!zhangUserId || !zhangShowId || !zhangSessionId) {
+    return zhangRes.json({ code: 1, msg: '请选择用户、演出与场次', data: null });
+  }
+  if (!Number.isInteger(zhangQuantity) || zhangQuantity < 1 || zhangQuantity > 6) {
+    return zhangRes.json({ code: 1, msg: '购票数量需为 1-6 的整数', data: null });
+  }
+  const zhangSeats = Array.isArray(zhangBody.seats)
+    ? zhangBody.seats.map(function (zhangSeat) { return String(zhangSeat || '').trim(); }).filter(Boolean).join(',')
+    : String(zhangBody.seats || '').trim();
+
+  try {
+    const zhangUser = await zhangUserModel.zhangFindUserById(zhangUserId);
+    if (!zhangUser) {
+      return zhangRes.json({ code: 1, msg: '用户不存在', data: null });
+    }
+    if (Number(zhangUser.status) !== 1) {
+      return zhangRes.json({ code: 1, msg: '该用户已被禁用，无法下单', data: null });
+    }
+    const zhangData = await zhangOrderModel.zhangCreateOrder({
+      userId: zhangUserId,
+      showId: zhangShowId,
+      sessionId: zhangSessionId,
+      quantity: zhangQuantity,
+      seats: zhangSeats || '待分配'
+    });
+    zhangRes.json({ code: 0, msg: '新增订单成功', data: zhangData });
+  } catch (zhangError) {
+    console.error('后台新增订单失败：', zhangError.message);
+    if (zhangError.zhangCode === 1) {
+      return zhangRes.json({ code: 1, msg: zhangError.message, data: null });
+    }
+    zhangRes.json({ code: 500, msg: '新增订单失败：' + zhangError.message, data: null });
+  }
+}
+
+/**
  * PUT /api/admin/order/:id/status  修改订单状态
  */
 async function zhangAdminUpdateOrderStatus(zhangReq, zhangRes) {
@@ -240,6 +285,89 @@ async function zhangAdminUserList(zhangReq, zhangRes) {
   } catch (zhangError) {
     console.error('后台获取用户列表失败：', zhangError.message);
     zhangRes.json({ code: 500, msg: '获取用户列表失败：' + zhangError.message, data: null });
+  }
+}
+
+/**
+ * POST /api/admin/user  后台新增用户
+ */
+async function zhangAdminCreateUser(zhangReq, zhangRes) {
+  const zhangBody = zhangReq.body || {};
+  const zhangUsername = String(zhangBody.username || '').trim();
+  const zhangPassword = String(zhangBody.password || '');
+  const zhangNickname = String(zhangBody.nickname || '').trim() || zhangUsername;
+  const zhangRole = String(zhangBody.role || 'user') === 'admin' ? 'admin' : 'user';
+  const zhangStatus = Number(zhangBody.status) === 0 ? 0 : 1;
+
+  if (!/^[a-zA-Z0-9_]{3,20}$/.test(zhangUsername)) {
+    return zhangRes.json({ code: 1, msg: '用户名需为 3-20 位字母、数字或下划线', data: null });
+  }
+  if (zhangPassword.length < 6) {
+    return zhangRes.json({ code: 1, msg: '密码长度不能少于 6 位', data: null });
+  }
+
+  try {
+    const zhangExist = await zhangUserModel.zhangFindUserByUsername(zhangUsername);
+    if (zhangExist) {
+      return zhangRes.json({ code: 1, msg: '用户名已存在', data: null });
+    }
+    const zhangNewId = await zhangUserModel.zhangCreateUser({
+      username: zhangUsername,
+      nickname: zhangNickname,
+      password: bcrypt.hashSync(zhangPassword, 10),
+      role: zhangRole,
+      email: String(zhangBody.email || '').trim(),
+      phone: String(zhangBody.phone || '').trim()
+    });
+    if (zhangStatus === 0) {
+      await zhangUserModel.zhangUpdateUserStatus(zhangNewId, 0);
+    }
+    zhangRes.json({ code: 0, msg: '新增用户成功', data: { id: zhangNewId } });
+  } catch (zhangError) {
+    console.error('后台新增用户失败：', zhangError.message);
+    zhangRes.json({ code: 500, msg: '新增用户失败：' + zhangError.message, data: null });
+  }
+}
+
+/**
+ * PUT /api/admin/user/:id  后台编辑用户
+ */
+async function zhangAdminUpdateUser(zhangReq, zhangRes) {
+  const zhangId = Number(zhangReq.params.id);
+  const zhangBody = zhangReq.body || {};
+  const zhangNickname = String(zhangBody.nickname || '').trim();
+  const zhangPassword = String(zhangBody.password || '');
+  const zhangRole = String(zhangBody.role || 'user') === 'admin' ? 'admin' : 'user';
+  const zhangStatus = Number(zhangBody.status) === 0 ? 0 : 1;
+
+  if (!zhangId) {
+    return zhangRes.json({ code: 1, msg: '缺少用户 id', data: null });
+  }
+  if (!zhangNickname) {
+    return zhangRes.json({ code: 1, msg: '昵称不能为空', data: null });
+  }
+  if (zhangPassword && zhangPassword.length < 6) {
+    return zhangRes.json({ code: 1, msg: '密码长度不能少于 6 位', data: null });
+  }
+
+  try {
+    const zhangExist = await zhangUserModel.zhangFindUserById(zhangId);
+    if (!zhangExist) {
+      return zhangRes.json({ code: 1, msg: '用户不存在', data: null });
+    }
+    const zhangIsSelf = zhangId === Number(zhangReq.zhangUser.id);
+    await zhangUserModel.zhangUpdateUser(zhangId, {
+      nickname: zhangNickname,
+      email: String(zhangBody.email || '').trim(),
+      phone: String(zhangBody.phone || '').trim(),
+      role: zhangIsSelf ? zhangExist.role : zhangRole,
+      status: zhangIsSelf ? Number(zhangExist.status) : zhangStatus,
+      password: zhangPassword ? bcrypt.hashSync(zhangPassword, 10) : ''
+    });
+    zhangRes.json({ code: 0, msg: '更新用户成功', data: { id: zhangId } });
+  } catch (zhangError) {
+    console.error('后台更新用户失败：', zhangError.message);
+    zhangRes.json({ code: 500, msg: '更新用户失败：' + zhangError.message, data: null });
   }
 }
 
@@ -301,9 +429,12 @@ module.exports = {
   zhangAdminUpdateShow,
   zhangAdminDeleteShow,
   zhangAdminOrderList,
+  zhangAdminCreateOrder,
   zhangAdminUpdateOrderStatus,
   zhangAdminDeleteOrder,
   zhangAdminUserList,
+  zhangAdminCreateUser,
+  zhangAdminUpdateUser,
   zhangAdminUpdateUserStatus,
   zhangAdminDeleteUser
 };

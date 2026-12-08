@@ -30,6 +30,8 @@
             <option value="已取消">已取消</option>
           </select>
           <button class="zhang_admin_btn zhang_admin_btn_ghost" id="zhang_order_search_btn" type="button">搜索</button>
+          <span class="zhang_admin_spacer"></span>
+          <button class="zhang_admin_btn zhang_admin_btn_primary" id="zhang_order_create_btn" type="button">新增订单</button>
         </div>
 
         <div class="zhang_admin_table_wrap">
@@ -55,6 +57,42 @@
           <div class="zhang_admin_pagination" id="zhang_order_pager"></div>
         </div>
       </main>
+    </div>
+  </div>
+
+  <div class="zhang_admin_modal_mask" id="zhang_order_modal">
+    <div class="zhang_admin_modal" role="dialog" aria-modal="true" aria-labelledby="zhang_order_modal_title">
+      <div class="zhang_admin_modal_head">
+        <h3 id="zhang_order_modal_title">新增订单</h3>
+        <button class="zhang_admin_modal_close" type="button" data-modal-close aria-label="关闭">&times;</button>
+      </div>
+      <form class="zhang_admin_form" id="zhang_order_form" novalidate>
+        <div class="zhang_admin_form_item">
+          <label for="zhang_order_form_user">用户</label>
+          <select class="zhang_admin_input" id="zhang_order_form_user"></select>
+        </div>
+        <div class="zhang_admin_form_item">
+          <label for="zhang_order_form_show">演出</label>
+          <select class="zhang_admin_input" id="zhang_order_form_show"></select>
+        </div>
+        <div class="zhang_admin_form_item">
+          <label for="zhang_order_form_session">场次</label>
+          <select class="zhang_admin_input" id="zhang_order_form_session"></select>
+        </div>
+        <div class="zhang_admin_form_item">
+          <label for="zhang_order_form_quantity">数量（1-6）</label>
+          <input class="zhang_admin_input" id="zhang_order_form_quantity" type="number" min="1" max="6" step="1" value="1">
+        </div>
+        <div class="zhang_admin_form_item zhang_full">
+          <label for="zhang_order_form_seats">座位（可选，逗号分隔）</label>
+          <input class="zhang_admin_input" id="zhang_order_form_seats" type="text" placeholder="如：A区2排6座,A区2排7座">
+        </div>
+        <p class="zhang_admin_form_error zhang_full" id="zhang_order_form_error"></p>
+        <div class="zhang_admin_modal_foot zhang_full">
+          <button class="zhang_admin_btn zhang_admin_btn_ghost" type="button" data-modal-close>取消</button>
+          <button class="zhang_admin_btn zhang_admin_btn_primary" id="zhang_order_form_submit" type="submit">保存</button>
+        </div>
+      </form>
     </div>
   </div>
 

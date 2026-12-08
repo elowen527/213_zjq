@@ -99,7 +99,23 @@
     });
   }
 
+  function zhangAdminOpenModal(zhangTarget) {
+    var zhangEl = typeof zhangTarget === 'string' ? document.getElementById(zhangTarget) : zhangTarget;
+    if (zhangEl) {
+      zhangEl.classList.add('zhang_show');
+    }
+  }
+
+  function zhangAdminCloseModal(zhangTarget) {
+    var zhangEl = typeof zhangTarget === 'string' ? document.getElementById(zhangTarget) : zhangTarget;
+    if (zhangEl) {
+      zhangEl.classList.remove('zhang_show');
+    }
+  }
+
   zhangWindow.zhangAdminGuard = zhangAdminGuard;
   zhangWindow.zhangAdminLayout = zhangAdminLayout;
   zhangWindow.zhangAdminPagination = zhangAdminPagination;
+  zhangWindow.zhangAdminOpenModal = zhangAdminOpenModal;
+  zhangWindow.zhangAdminCloseModal = zhangAdminCloseModal;
 })(window);

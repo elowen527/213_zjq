@@ -24,6 +24,8 @@
             <input type="text" id="zhang_user_search" placeholder="搜索用户名 / 昵称 / 邮箱">
           </div>
           <button class="zhang_admin_btn zhang_admin_btn_ghost" id="zhang_user_search_btn" type="button">搜索</button>
+          <span class="zhang_admin_spacer"></span>
+          <button class="zhang_admin_btn zhang_admin_btn_primary" id="zhang_user_create_btn" type="button">新增用户</button>
         </div>
 
         <div class="zhang_admin_table_wrap">
@@ -48,6 +50,56 @@
           <div class="zhang_admin_pagination" id="zhang_user_pager"></div>
         </div>
       </main>
+    </div>
+  </div>
+
+  <div class="zhang_admin_modal_mask" id="zhang_user_modal">
+    <div class="zhang_admin_modal" role="dialog" aria-modal="true" aria-labelledby="zhang_user_modal_title">
+      <div class="zhang_admin_modal_head">
+        <h3 id="zhang_user_modal_title">新增用户</h3>
+        <button class="zhang_admin_modal_close" type="button" data-modal-close aria-label="关闭">&times;</button>
+      </div>
+      <form class="zhang_admin_form" id="zhang_user_form" novalidate>
+        <div class="zhang_admin_form_item">
+          <label for="zhang_user_form_username">用户名</label>
+          <input class="zhang_admin_input" id="zhang_user_form_username" type="text" placeholder="3-20 位字母、数字或下划线">
+        </div>
+        <div class="zhang_admin_form_item">
+          <label for="zhang_user_form_nickname">昵称</label>
+          <input class="zhang_admin_input" id="zhang_user_form_nickname" type="text" placeholder="显示名称">
+        </div>
+        <div class="zhang_admin_form_item">
+          <label for="zhang_user_form_password">密码</label>
+          <input class="zhang_admin_input" id="zhang_user_form_password" type="password" placeholder="至少 6 位">
+        </div>
+        <div class="zhang_admin_form_item">
+          <label for="zhang_user_form_role">角色</label>
+          <select class="zhang_admin_input" id="zhang_user_form_role">
+            <option value="user">普通用户</option>
+            <option value="admin">管理员</option>
+          </select>
+        </div>
+        <div class="zhang_admin_form_item">
+          <label for="zhang_user_form_email">邮箱</label>
+          <input class="zhang_admin_input" id="zhang_user_form_email" type="email" placeholder="选填">
+        </div>
+        <div class="zhang_admin_form_item">
+          <label for="zhang_user_form_phone">手机号</label>
+          <input class="zhang_admin_input" id="zhang_user_form_phone" type="text" placeholder="选填">
+        </div>
+        <div class="zhang_admin_form_item">
+          <label for="zhang_user_form_status">状态</label>
+          <select class="zhang_admin_input" id="zhang_user_form_status">
+            <option value="1">正常</option>
+            <option value="0">禁用</option>
+          </select>
+        </div>
+        <p class="zhang_admin_form_error zhang_full" id="zhang_user_form_error"></p>
+        <div class="zhang_admin_modal_foot zhang_full">
+          <button class="zhang_admin_btn zhang_admin_btn_ghost" type="button" data-modal-close>取消</button>
+          <button class="zhang_admin_btn zhang_admin_btn_primary" id="zhang_user_form_submit" type="submit">保存</button>
+        </div>
+      </form>
     </div>
   </div>
 

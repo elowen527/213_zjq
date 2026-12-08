@@ -58,7 +58,7 @@ async function zhangFindUserById(zhangId) {
 async function zhangCreateUser(zhangData) {
   const [zhangResult] = await zhangPool.query(
     'INSERT INTO zhang_user (zhang_username, zhang_nickname, zhang_password, zhang_salt, zhang_role, ' +
-    'zhang_email, zhang_phone, zhang_status) VALUES (?, ?, ?, ?, ?, ?, ?, 1)',
+    'zhang_email, zhang_phone, zhang_status, zhang_created_at) VALUES (?, ?, ?, ?, ?, ?, ?, 1, NOW())',
     [
       zhangData.username, zhangData.nickname, zhangData.password, '',
       zhangData.role || 'user', zhangData.email || '', zhangData.phone || ''
@@ -114,6 +114,20 @@ async function zhangUpdateUserStatus(zhangId, zhangStatus) {
 }
 
 /**
+ * 更新用户资料（用户名不可修改，密码可选）
+ */
+async function zhangUpdateUser(zhangId, zhangData) {
+  const zhangFields = ['zhang_nickname = ?', 'zhang_email = ?', 'zhang_phone = ?', 'zhang_role = ?', 'zhang_status = ?'];
+  const zhangValues = [zhangData.nickname, zhangData.email, zhangData.phone, zhangData.role, zhangData.status];
+  if (zhangData.password) {
+    zhangFields.push('zhang_password = ?');
+    zhangValues.push(zhangData.password);
+  }
+  zhangValues.push(zhangId);
+  await zhangPool.query('UPDATE zhang_user SET ' + zhangFields.join(', ') + ' WHERE zhang_id = ?', zhangValues);
+}
+
+/**
  * 删除用户
  */
 async function zhangDeleteUser(zhangId) {
@@ -129,5 +143,6 @@ module.exports = {
   zhangTouchLogin,
   zhangGetUserList,
   zhangUpdateUserStatus,
+  zhangUpdateUser,
   zhangDeleteUser
 };

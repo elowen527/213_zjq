@@ -19,10 +19,13 @@ zhangRouter.put('/admin/show/:id', zhangAdminController.zhangAdminUpdateShow);
 zhangRouter.delete('/admin/show/:id', zhangAdminController.zhangAdminDeleteShow);
 
 zhangRouter.get('/admin/order/list', zhangAdminController.zhangAdminOrderList);
+zhangRouter.post('/admin/order', zhangAdminController.zhangAdminCreateOrder);
 zhangRouter.put('/admin/order/:id/status', zhangAdminController.zhangAdminUpdateOrderStatus);
 zhangRouter.delete('/admin/order/:id', zhangAdminController.zhangAdminDeleteOrder);
 
 zhangRouter.get('/admin/user/list', zhangAdminController.zhangAdminUserList);
+zhangRouter.post('/admin/user', zhangAdminController.zhangAdminCreateUser);
+zhangRouter.put('/admin/user/:id', zhangAdminController.zhangAdminUpdateUser);
 zhangRouter.put('/admin/user/:id/status', zhangAdminController.zhangAdminUpdateUserStatus);
 zhangRouter.delete('/admin/user/:id', zhangAdminController.zhangAdminDeleteUser);
 
