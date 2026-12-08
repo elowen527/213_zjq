@@ -41,10 +41,6 @@ async function zhangGetShowList(zhangParams) {
     zhangWhere.push('zhang_category = ?');
     zhangValues.push(zhangParams.category);
   }
-  if (zhangParams.venue) {
-    zhangWhere.push('zhang_venue LIKE ?');
-    zhangValues.push('%' + zhangParams.venue + '%');
-  }
   if (zhangParams.kw) {
     zhangWhere.push('(zhang_title LIKE ? OR zhang_artist LIKE ? OR zhang_venue LIKE ? OR zhang_tags LIKE ?)');
     const zhangLike = '%' + zhangParams.kw + '%';
@@ -151,17 +147,6 @@ async function zhangGetCities() {
 }
 
 /**
- * 场馆及数量
- */
-async function zhangGetVenues() {
-  const [zhangRows] = await zhangPool.query(
-    'SELECT zhang_venue AS name, COUNT(*) AS count FROM zhang_show WHERE zhang_status = 1 ' +
-    'GROUP BY zhang_venue ORDER BY count DESC, name ASC'
-  );
-  return zhangRows;
-}
-
-/**
  * 全部上架演出（推荐算法候选集）
  */
 async function zhangGetAllActiveShows() {
@@ -229,7 +214,6 @@ module.exports = {
   zhangGetComments,
   zhangGetCategories,
   zhangGetCities,
-  zhangGetVenues,
   zhangGetAllActiveShows,
   zhangIncrementView,
   zhangCreateShow,

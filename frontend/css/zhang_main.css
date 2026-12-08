@@ -85,8 +85,46 @@ button { cursor: pointer; border: none; background: none; }
 }
 .zhang_logo_sub { font-size: 23.4px; color: var(--zhang_text_3); padding-bottom: 3px; letter-spacing: 2px; }
 
-.zhang_city { display: flex; align-items: center; gap: 4px; color: var(--zhang_text_2); font-size: 25.3px; flex: none; }
+.zhang_city { position: relative; display: flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 10px; color: var(--zhang_text_2); font-size: 25.3px; flex: none; cursor: pointer; transition: all var(--zhang_transition); }
+.zhang_city:hover { background: var(--zhang_red_soft); color: var(--zhang_red); }
 .zhang_city .zhang_icon { font-size: 29.3px; color: var(--zhang_red); }
+.zhang_city_caret { width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 6px solid currentColor; transition: transform var(--zhang_transition); }
+.zhang_city[aria-expanded="true"] .zhang_city_caret { transform: rotate(180deg); }
+.zhang_city_drop {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  z-index: 130;
+  display: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  min-width: 300px;
+  max-height: 380px;
+  overflow-y: auto;
+  padding: 10px;
+  background: #fff;
+  border: 1px solid var(--zhang_border);
+  border-radius: 14px;
+  box-shadow: 0 16px 40px rgba(23, 24, 35, 0.16);
+  cursor: default;
+}
+.zhang_city_drop.zhang_show { display: grid; }
+.zhang_city_drop_item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  font-size: 19px;
+  color: var(--zhang_text_2);
+  text-align: left;
+  white-space: nowrap;
+  transition: all var(--zhang_transition);
+}
+.zhang_city_drop_item:hover { background: #f5f6f8; color: var(--zhang_red); }
+.zhang_city_drop_item.zhang_active { background: var(--zhang_red_soft); color: var(--zhang_red); font-weight: 600; }
+.zhang_city_drop_item small { font-size: 15px; color: var(--zhang_text_3); }
 
 .zhang_nav_links { display: flex; align-items: center; flex-wrap: wrap; gap: clamp(10px, 1.2vw, 22px); flex: 0 1 auto; }
 .zhang_nav_links a {
@@ -483,18 +521,6 @@ button { cursor: pointer; border: none; background: none; }
 }
 .zhang_filter_opt:hover { color: var(--zhang_red); background: var(--zhang_red_soft); }
 .zhang_filter_opt.zhang_active { background: var(--zhang_red); color: #fff; }
-.zhang_filter_select {
-  min-width: 260px;
-  max-width: 100%;
-  padding: 8px 14px;
-  border: 1px solid var(--zhang_border);
-  border-radius: 10px;
-  background: #fff;
-  color: var(--zhang_text);
-  font-size: 25.3px;
-  transition: border-color var(--zhang_transition);
-}
-.zhang_filter_select:focus { outline: none; border-color: var(--zhang_red); }
 
 .zhang_toolbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
 .zhang_toolbar_result { font-size: 25.3px; color: var(--zhang_text_3); }

@@ -242,6 +242,8 @@
     }
     var zhangUser = zhangGetUser();
     var zhangPage = document.body.getAttribute('data-page') || '';
+    var zhangStoredCity = zhangWindow.localStorage.getItem('zhang_city') || '';
+    var zhangCity = zhangGetQuery('city') || (zhangPage === 'list' ? '' : zhangStoredCity) || '上海';
 
     var zhangUserHtml = '';
     if (zhangUser) {
@@ -264,7 +266,12 @@
         '<a class="zhang_logo" href="index.html">' +
           '<span class="zhang_logo_mark">大麦</span><span class="zhang_logo_sub">演出票务</span>' +
         '</a>' +
-        '<span class="zhang_city">' + zhangIcon('location') + '<span>上海</span></span>' +
+        '<div class="zhang_city" id="zhang_city_picker" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false">' +
+          zhangIcon('location') +
+          '<span id="zhang_city_name">' + zhangEscapeHtml(zhangCity) + '</span>' +
+          '<span class="zhang_city_caret" aria-hidden="true"></span>' +
+          '<div class="zhang_city_drop" id="zhang_city_drop"></div>' +
+        '</div>' +
         '<nav class="zhang_nav_links">' +
           '<a href="index.html" class="' + (zhangPage === 'index' ? 'zhang_active' : '') + '">首页</a>' +
           '<a href="list.html" class="' + (zhangPage === 'list' ? 'zhang_active' : '') + '">全部演出</a>' +
@@ -296,6 +303,85 @@
         }, 500);
       });
     }
+
+    /* ---- 城市筛选 ---- */
+    var zhangCityPicker = document.getElementById('zhang_city_picker');
+    var zhangCityDrop = document.getElementById('zhang_city_drop');
+    var zhangCityLoaded = false;
+
+    function zhangCloseCityDrop() {
+      zhangCityDrop.classList.remove('zhang_show');
+      zhangCityPicker.setAttribute('aria-expanded', 'false');
+    }
+
+    function zhangPickCity(zhangValue) {
+      if (zhangValue) {
+        zhangWindow.localStorage.setItem('zhang_city', zhangValue);
+        zhangWindow.location.href = 'list.html?city=' + encodeURIComponent(zhangValue);
+      } else {
+        zhangWindow.localStorage.removeItem('zhang_city');
+        zhangWindow.location.href = 'list.html';
+      }
+    }
+
+    function zhangRenderCityDrop(zhangCities) {
+      var zhangActive = zhangGetQuery('city') || (zhangPage === 'list' ? '' : zhangStoredCity);
+      var zhangHtml = '<button type="button" class="zhang_city_drop_item' +
+        (zhangActive ? '' : ' zhang_active') + '" data-city="">全部城市</button>';
+      zhangCities.forEach(function (zhangItem) {
+        zhangHtml += '<button type="button" class="zhang_city_drop_item' +
+          (zhangActive === zhangItem.name ? ' zhang_active' : '') +
+          '" data-city="' + zhangEscapeHtml(zhangItem.name) + '">' +
+          zhangEscapeHtml(zhangItem.name) + '<small>' + zhangItem.count + '</small></button>';
+      });
+      zhangCityDrop.innerHTML = zhangHtml;
+      zhangCityDrop.querySelectorAll('.zhang_city_drop_item').forEach(function (zhangButton) {
+        zhangButton.addEventListener('click', function () {
+          zhangPickCity(zhangButton.getAttribute('data-city'));
+        });
+      });
+    }
+
+    async function zhangToggleCityDrop() {
+      if (zhangCityDrop.classList.contains('zhang_show')) {
+        zhangCloseCityDrop();
+        return;
+      }
+      if (!zhangCityLoaded) {
+        var zhangRes = await zhangFetch('/api/show/categories');
+        if (zhangRes.code !== 0) {
+          zhangToast(zhangRes.msg, 'error');
+          return;
+        }
+        zhangRenderCityDrop(zhangRes.data.cities || []);
+        zhangCityLoaded = true;
+      }
+      zhangCityDrop.classList.add('zhang_show');
+      zhangCityPicker.setAttribute('aria-expanded', 'true');
+    }
+
+    zhangCityPicker.addEventListener('click', function (zhangEvent) {
+      if (zhangEvent.target.closest('.zhang_city_drop')) {
+        return;
+      }
+      zhangToggleCityDrop();
+    });
+    zhangCityPicker.addEventListener('keydown', function (zhangEvent) {
+      if (zhangEvent.key === 'Enter' || zhangEvent.key === ' ') {
+        zhangEvent.preventDefault();
+        zhangToggleCityDrop();
+      }
+    });
+    document.addEventListener('click', function (zhangEvent) {
+      if (!zhangCityPicker.contains(zhangEvent.target)) {
+        zhangCloseCityDrop();
+      }
+    });
+    document.addEventListener('keydown', function (zhangEvent) {
+      if (zhangEvent.key === 'Escape') {
+        zhangCloseCityDrop();
+      }
+    });
   }
 
   function zhangRenderFooter() {

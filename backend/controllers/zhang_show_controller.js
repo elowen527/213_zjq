@@ -20,7 +20,6 @@ async function zhangListShows(zhangReq, zhangRes) {
       size: zhangReq.query.size,
       city: (zhangReq.query.city || '').trim(),
       category: (zhangReq.query.category || '').trim(),
-      venue: (zhangReq.query.venue || '').trim(),
       sort: (zhangReq.query.sort || '').trim(),
       kw: (zhangReq.query.kw || '').trim()
     });
@@ -113,16 +112,11 @@ async function zhangRelatedShows(zhangReq, zhangRes) {
  */
 async function zhangShowCategories(zhangReq, zhangRes) {
   try {
-    const [zhangCategories, zhangCities, zhangVenues] = await Promise.all([
+    const [zhangCategories, zhangCities] = await Promise.all([
       zhangShowModel.zhangGetCategories(),
-      zhangShowModel.zhangGetCities(),
-      zhangShowModel.zhangGetVenues()
+      zhangShowModel.zhangGetCities()
     ]);
-    zhangRes.json({
-      code: 0,
-      msg: '获取筛选项成功',
-      data: { categories: zhangCategories, cities: zhangCities, venues: zhangVenues }
-    });
+    zhangRes.json({ code: 0, msg: '获取筛选项成功', data: { categories: zhangCategories, cities: zhangCities } });
   } catch (zhangError) {
     console.error('获取筛选项失败：', zhangError.message);
     zhangFail(zhangRes, '获取筛选项失败：' + zhangError.message, 500);
