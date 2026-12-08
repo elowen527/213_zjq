@@ -11,12 +11,14 @@
     size: 5,
     city: zhangGetQuery('city'),
     category: zhangGetQuery('category'),
+    venue: zhangGetQuery('venue'),
     sort: zhangGetQuery('sort') || 'hot',
     kw: zhangGetQuery('kw')
   };
 
   var zhangCityBox = document.getElementById('zhang_city_options');
   var zhangCategoryBox = document.getElementById('zhang_category_options');
+  var zhangVenueBox = document.getElementById('zhang_venue_options');
   var zhangGrid = document.getElementById('zhang_list_grid');
   var zhangPager = document.getElementById('zhang_list_pagination');
   var zhangResultText = document.getElementById('zhang_list_result');
@@ -35,6 +37,22 @@
       zhangButton.addEventListener('click', function () {
         zhangOnPick(zhangButton.getAttribute('data-value'));
       });
+    });
+  }
+
+  function zhangRenderVenues(zhangItems) {
+    var zhangHtml = '<option value="">全部场馆</option>';
+    zhangItems.forEach(function (zhangItem) {
+      zhangHtml += '<option value="' + zhangEscapeHtml(zhangItem.name) + '">' +
+        zhangEscapeHtml(zhangItem.name) + '（' + zhangItem.count + '）</option>';
+    });
+    zhangVenueBox.innerHTML = zhangHtml;
+    zhangVenueBox.value = zhangState.venue || '';
+    zhangVenueBox.addEventListener('change', function () {
+      zhangState.venue = zhangVenueBox.value;
+      zhangState.page = 1;
+      zhangSyncUrl();
+      zhangLoadList();
     });
   }
 
@@ -58,6 +76,7 @@
       zhangLoadFiltersActive();
       zhangLoadList();
     });
+    zhangRenderVenues(zhangResult.data.venues || []);
   }
 
   function zhangLoadFiltersActive() {
@@ -76,6 +95,9 @@
     }
     if (zhangState.category) {
       zhangParams.set('category', zhangState.category);
+    }
+    if (zhangState.venue) {
+      zhangParams.set('venue', zhangState.venue);
     }
     if (zhangState.sort && zhangState.sort !== 'hot') {
       zhangParams.set('sort', zhangState.sort);
@@ -101,6 +123,9 @@
     }
     if (zhangState.category) {
       zhangParams.set('category', zhangState.category);
+    }
+    if (zhangState.venue) {
+      zhangParams.set('venue', zhangState.venue);
     }
     if (zhangState.kw) {
       zhangParams.set('kw', zhangState.kw);

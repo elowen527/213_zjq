@@ -483,6 +483,18 @@ button { cursor: pointer; border: none; background: none; }
 }
 .zhang_filter_opt:hover { color: var(--zhang_red); background: var(--zhang_red_soft); }
 .zhang_filter_opt.zhang_active { background: var(--zhang_red); color: #fff; }
+.zhang_filter_select {
+  min-width: 260px;
+  max-width: 100%;
+  padding: 8px 14px;
+  border: 1px solid var(--zhang_border);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--zhang_text);
+  font-size: 25.3px;
+  transition: border-color var(--zhang_transition);
+}
+.zhang_filter_select:focus { outline: none; border-color: var(--zhang_red); }
 
 .zhang_toolbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
 .zhang_toolbar_result { font-size: 25.3px; color: var(--zhang_text_3); }
