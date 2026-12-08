@@ -12,6 +12,8 @@
   var zhangCaptchaInput = document.getElementById('zhang_login_captcha');
   var zhangCaptchaImg = document.getElementById('zhang_captcha_img');
   var zhangSubmit = document.getElementById('zhang_login_submit');
+  var zhangRemember = document.getElementById('zhang_login_remember');
+  var zhangRememberKey = 'zhang_remember_login';
   var zhangCaptchaId = '';
 
   function zhangSetError(zhangField, zhangMessage) {
@@ -76,6 +78,11 @@
     if (zhangResult.code === 0) {
       zhangSetToken(zhangResult.data.token);
       zhangSetUser(zhangResult.data.user);
+      if (zhangRemember.checked) {
+        zhangSaveRemember(zhangRememberKey, zhangUsernameInput.value.trim(), zhangPasswordInput.value);
+      } else {
+        zhangClearRemember(zhangRememberKey);
+      }
       zhangToast('登录成功，欢迎回来 ' + zhangResult.data.user.nickname, 'success');
       var zhangRedirect = zhangGetQuery('redirect');
       var zhangTarget = zhangRedirect
@@ -93,5 +100,11 @@
     }
   });
 
+  var zhangSaved = zhangGetRemember(zhangRememberKey);
+  if (zhangSaved) {
+    zhangUsernameInput.value = zhangSaved.username;
+    zhangPasswordInput.value = zhangSaved.password;
+    zhangRemember.checked = true;
+  }
   zhangRefreshCaptcha();
 })();

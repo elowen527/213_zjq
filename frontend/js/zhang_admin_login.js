@@ -12,6 +12,8 @@
   var zhangCaptcha = document.getElementById('zhang_admin_captcha');
   var zhangCaptchaImg = document.getElementById('zhang_admin_captcha_img');
   var zhangSubmit = document.getElementById('zhang_admin_login_submit');
+  var zhangRemember = document.getElementById('zhang_admin_remember');
+  var zhangRememberKey = 'zhang_remember_admin';
   var zhangCaptchaId = '';
 
   var zhangCurrent = zhangGetUser();
@@ -90,11 +92,22 @@
 
     zhangSetToken(zhangResult.data.token);
     zhangSetUser(zhangResult.data.user);
+    if (zhangRemember.checked) {
+      zhangSaveRemember(zhangRememberKey, zhangUsername.value.trim(), zhangPassword.value);
+    } else {
+      zhangClearRemember(zhangRememberKey);
+    }
     zhangToast('登录成功，正在进入后台', 'success');
     setTimeout(function () {
       window.location.href = 'dashboard.html';
     }, 500);
   });
 
+  var zhangSaved = zhangGetRemember(zhangRememberKey);
+  if (zhangSaved) {
+    zhangUsername.value = zhangSaved.username;
+    zhangPassword.value = zhangSaved.password;
+    zhangRemember.checked = true;
+  }
   zhangRefreshCaptcha();
 })();

@@ -700,6 +700,9 @@ textarea.zhang_input { height: auto; padding: 12px 14px; resize: vertical; min-h
 .zhang_captcha_row { display: flex; gap: 12px; }
 .zhang_captcha_row .zhang_input { flex: 1; }
 .zhang_captcha_img { width: 120px; height: 46px; border-radius: 10px; border: 1px solid var(--zhang_border); cursor: pointer; background: #fff; flex: none; object-fit: cover; }
+.zhang_remember_item { margin-bottom: 16px; }
+.zhang_remember_label { display: inline-flex; align-items: center; gap: 8px; font-size: 25.3px; color: var(--zhang_text_2); cursor: pointer; user-select: none; }
+.zhang_remember_label input { width: 18px; height: 18px; accent-color: var(--zhang_red); cursor: pointer; }
 
 .zhang_auth_page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 30px 20px;
   background: radial-gradient(circle at 18% 22%, #ffe3e9 0%, transparent 45%), radial-gradient(circle at 82% 78%, #ffd9e3 0%, transparent 40%), #f7f8fa; }

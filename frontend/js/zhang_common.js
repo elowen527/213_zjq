@@ -37,6 +37,32 @@
     zhangWindow.localStorage.removeItem(zhangUserKey);
   }
 
+  /* 记住密码：仅用于课程演示，密码经 Base64 混淆后存 localStorage，并非安全加密 */
+  function zhangSaveRemember(zhangKey, zhangUsername, zhangPassword) {
+    var zhangData = {
+      u: String(zhangUsername || ''),
+      p: zhangWindow.btoa(encodeURIComponent(String(zhangPassword || '')))
+    };
+    zhangWindow.localStorage.setItem(zhangKey, JSON.stringify(zhangData));
+  }
+
+  function zhangGetRemember(zhangKey) {
+    try {
+      var zhangData = JSON.parse(zhangWindow.localStorage.getItem(zhangKey) || 'null');
+      if (!zhangData || !zhangData.u) return null;
+      return {
+        username: zhangData.u,
+        password: decodeURIComponent(zhangWindow.atob(zhangData.p || ''))
+      };
+    } catch (zhangError) {
+      return null;
+    }
+  }
+
+  function zhangClearRemember(zhangKey) {
+    zhangWindow.localStorage.removeItem(zhangKey);
+  }
+
   function zhangIsAdminPage() {
     return zhangWindow.location.pathname.indexOf('/admin/') >= 0;
   }
@@ -573,6 +599,9 @@
   zhangWindow.zhangGetUser = zhangGetUser;
   zhangWindow.zhangSetUser = zhangSetUser;
   zhangWindow.zhangClearAuth = zhangClearAuth;
+  zhangWindow.zhangSaveRemember = zhangSaveRemember;
+  zhangWindow.zhangGetRemember = zhangGetRemember;
+  zhangWindow.zhangClearRemember = zhangClearRemember;
   zhangWindow.zhangRequireLogin = zhangRequireLogin;
   zhangWindow.zhangToast = zhangToast;
   zhangWindow.zhangEscapeHtml = zhangEscapeHtml;
