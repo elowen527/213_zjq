@@ -1,30 +1,76 @@
 @echo off
-REM å§“åï¼šå¼ é’§ä¹”| å­¦å·ï¼š24002100213 | æ—¶é—´ï¼š2026-11-30 | å¤§æ¨¡åž‹ï¼šDeepSeek-V4.1-Flash
-chcp 65001 >nul
-title å¤§éº¦ç½‘æ¨¡ä»¿é¡¹ç›® - å¼ é’§ä¹” 24002100213
+chcp 936 >nul
+REM ÐÕÃû£ºÕÅ¾ûÇÇ| Ñ§ºÅ£º24002100213 | Ê±¼ä£º2026-12-08 | ´óÄ£ÐÍ£ºDeepSeek-V4.1-Flash
+title ´óÂóÍøÄ£·ÂÏîÄ¿ - ÕÅ¾ûÇÇ 24002100213
 
 cd /d "%~dp0backend"
 
+echo ============================================
+echo   ´óÂóÍøÑÝ³öÆ±ÎñÆ½Ì¨£¨PC ¶Ë£©- Ò»¼üÆô¶¯
+echo ============================================
+echo.
+
+REM [1/4] ¼ì²é Node.js
+where node >nul 2>nul
+if errorlevel 1 (
+  echo [´íÎó] Î´¼ì²âµ½ Node.js£¬ÇëÏÈ°²×° Node.js ²¢¼ÓÈëÏµÍ³ PATH¡£
+  pause
+  exit /b 1
+)
+echo [1/4] Node.js ¼ì²éÍ¨¹ý¡£
+
+REM [2/4] ¼ì²é .env
+if not exist ".env" (
+  echo [¾¯¸æ] Î´ÕÒµ½ backend\.env£¬Êý¾Ý¿âÏà¹Ø½Ó¿Ú½«²»¿ÉÓÃ¡£
+  echo        Çë°´ README ´´½¨ .env£¬ÌîÐ´ DB_USER¡¢DB_PASSWORD¡¢DB_HOST¡¢DB_NAME¡£
+  echo.
+)
+echo [2/4] »·¾³ÅäÖÃ¼ì²éÍê³É¡£
+
+REM [3/4] ¼ì²é¶Ë¿Ú 9213
+netstat -ano | findstr ":9213" | findstr "LISTENING" >nul
+if not errorlevel 1 (
+  echo [´íÎó] ¶Ë¿Ú 9213 ÒÑ±»Õ¼ÓÃ£¬ÇëÏÈ¹Ø±ÕÕ¼ÓÃ³ÌÐòºóÖØÊÔ¡£
+  echo        ¿ÉÖ´ÐÐ£ºnetstat -ano ^| findstr :9213
+  pause
+  exit /b 1
+)
+echo [3/4] ¶Ë¿Ú 9213 ¿ÉÓÃ¡£
+
+REM [4/4] °²×°ÒÀÀµ²¢Æô¶¯
 if not exist "node_modules" (
-  echo [1/2] æœªæ£€æµ‹åˆ°ä¾èµ–ï¼Œæ­£åœ¨å®‰è£…åŽç«¯ä¾èµ–...
-  call cnpm i
+  echo [4/4] Î´¼ì²âµ½ÒÀÀµ£¬ÕýÔÚ°²×°...
+  where cnpm >nul 2>nul
   if errorlevel 1 (
-    echo cnpm å®‰è£…å¤±è´¥ï¼Œæ”¹ç”¨ npm å®‰è£…...
     call npm i
+  ) else (
+    call cnpm i
+    if errorlevel 1 (
+      echo cnpm °²×°Ê§°Ü£¬¸ÄÓÃ npm °²×°...
+      call npm i
+    )
+  )
+  if errorlevel 1 (
+    echo [´íÎó] ÒÀÀµ°²×°Ê§°Ü£¬Çë¼ì²éÍøÂçºóÖØÊÔ¡£
+    pause
+    exit /b 1
   )
 ) else (
-  echo [1/2] ä¾èµ–å·²å®‰è£…ï¼Œè·³è¿‡å®‰è£…æ­¥éª¤ã€‚
+  echo [4/4] ÒÀÀµÒÑ°²×°£¬Ìø¹ý°²×°²½Öè¡£
 )
 
-echo [2/2] æ­£åœ¨å¯åŠ¨æœåŠ¡ï¼Œæµè§ˆå™¨è®¿é—®ï¼šhttp://localhost:9213
-echo        æŒ‰ Ctrl+C å¯åœæ­¢æœåŠ¡ã€‚
+echo.
+echo ÕýÔÚÆô¶¯·þÎñ£¬ä¯ÀÀÆ÷·ÃÎÊ£ºhttp://localhost:9213
+echo °´ Ctrl+C ¿ÉÍ£Ö¹·þÎñ¡£
 echo.
 
-REM æœåŠ¡å°±ç»ªåŽè‡ªåŠ¨æ‰“å¼€é»˜è®¤æµè§ˆå™¨è®¿é—®å‰ç«¯é¦–é¡µï¼ˆæœ€å¤šç­‰å¾…çº¦ 10 ç§’ï¼‰
+REM ·þÎñ¾ÍÐ÷ºó×Ô¶¯´ò¿ªÄ¬ÈÏä¯ÀÀÆ÷·ÃÎÊÇ°¶ËÊ×Ò³£¨×î¶àµÈ´ýÔ¼ 10 Ãë£©
 start "" powershell -NoProfile -WindowStyle Hidden -Command "$i=0; while($i -lt 20){ try { $r=Invoke-WebRequest 'http://localhost:9213/' -UseBasicParsing -TimeoutSec 1; if($r.StatusCode -eq 200){ Start-Process 'http://localhost:9213/'; break } } catch { Start-Sleep -Milliseconds 500 }; $i++ }"
 
+chcp 65001 >nul
 node app.js
+chcp 936 >nul
 
 echo.
-echo æœåŠ¡å·²é€€å‡ºã€‚
+echo ·þÎñÒÑÍË³ö¡£
 pause
