@@ -8,7 +8,7 @@
 
   var zhangState = {
     page: 1,
-    size: 8,
+    size: 5,
     city: zhangGetQuery('city'),
     category: zhangGetQuery('category'),
     sort: zhangGetQuery('sort') || 'hot',
@@ -88,7 +88,7 @@
   }
 
   async function zhangLoadList() {
-    zhangGrid.innerHTML = new Array(4).fill('<div class="zhang_skeleton zhang_skeleton_card"></div>').join('');
+    zhangGrid.innerHTML = new Array(5).fill('<div class="zhang_skeleton zhang_skeleton_card"></div>').join('');
     zhangResultText.textContent = '正在加载演出…';
 
     var zhangParams = new URLSearchParams({
