@@ -341,7 +341,7 @@ button { cursor: pointer; border: none; background: none; }
 .zhang_category_info small { color: var(--zhang_text_3); font-size: 23.4px; }
 
 /* ============ 演出卡片 ============ */
-.zhang_show_grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: clamp(16px, 1.5vw, 26px); }
+.zhang_show_grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(16px, 1.5vw, 26px); }
 .zhang_show_card {
   background: #fff;
   border-radius: var(--zhang_radius);
@@ -887,11 +887,15 @@ textarea.zhang_input { height: auto; padding: 12px 14px; resize: vertical; min-h
 .zhang_back_top .zhang_icon { font-size: 38.9px; }
 
 /* ============ 响应式基础 ============ */
+@media (max-width: 1500px) {
+  .zhang_show_grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 @media (max-width: 1180px) {
   .zhang_top_search { width: 180px; }
   .zhang_nav_links { gap: 12px; }
 }
 @media (max-width: 1100px) {
+  .zhang_show_grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .zhang_topbar_inner { flex-wrap: wrap; height: auto; padding: 10px 0; row-gap: 8px; }
 }
 @media (max-width: 900px) {
