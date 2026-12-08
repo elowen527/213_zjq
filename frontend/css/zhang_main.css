@@ -1003,7 +1003,7 @@ textarea.zhang_input { height: auto; padding: 12px 14px; resize: vertical; min-h
   border-radius: 2px;
   background: var(--zhang_red);
 }
-.zhang_home_cat_body { display: grid; grid-template-columns: clamp(340px, 25vw, 460px) 1fr; gap: clamp(18px, 1.8vw, 32px); align-items: stretch; }
+.zhang_home_cat_body { display: grid; grid-template-columns: clamp(360px, 30vw, 560px) 1fr; gap: clamp(18px, 1.8vw, 32px); align-items: stretch; }
 
 .zhang_feature_card {
   position: relative;
