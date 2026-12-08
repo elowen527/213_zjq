@@ -1003,7 +1003,7 @@ textarea.zhang_input { height: auto; padding: 12px 14px; resize: vertical; min-h
   border-radius: 2px;
   background: var(--zhang_red);
 }
-.zhang_home_cat_body { display: grid; grid-template-columns: clamp(280px, 21vw, 380px) 1fr; gap: clamp(18px, 1.8vw, 32px); align-items: stretch; }
+.zhang_home_cat_body { display: grid; grid-template-columns: clamp(340px, 25vw, 460px) 1fr; gap: clamp(18px, 1.8vw, 32px); align-items: stretch; }
 
 .zhang_feature_card {
   position: relative;
@@ -1021,7 +1021,7 @@ textarea.zhang_input { height: auto; padding: 12px 14px; resize: vertical; min-h
   inset: 0;
   background: linear-gradient(180deg, rgba(12, 10, 16, 0) 38%, rgba(12, 10, 16, 0.55) 68%, rgba(12, 10, 16, 0.9) 100%);
 }
-.zhang_feature_info { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px; color: #fff; }
+.zhang_feature_info { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px; color: #fff; }
 .zhang_feature_title {
   font-size: 35.1px;
   line-height: 1.4;
@@ -1036,9 +1036,9 @@ textarea.zhang_input { height: auto; padding: 12px 14px; resize: vertical; min-h
 
 .zhang_mini_grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-rows: repeat(2, minmax(0, 1fr));
-  column-gap: 20px;
+  column-gap: clamp(16px, 1.4vw, 26px);
   row-gap: clamp(14px, 1.4vw, 22px);
   height: 100%;
   align-self: stretch;
@@ -1047,17 +1047,17 @@ textarea.zhang_input { height: auto; padding: 12px 14px; resize: vertical; min-h
 .zhang_mini_card {
   display: flex;
   align-items: stretch;
-  gap: 12px;
+  gap: 16px;
   height: 100%;
-  padding: 10px 12px;
-  border-radius: 10px;
+  padding: 14px 16px;
+  border-radius: 12px;
   overflow: hidden;
   transition: background var(--zhang_transition), box-shadow var(--zhang_transition);
 }
 .zhang_mini_card:hover { background: #f7f7fa; box-shadow: 0 6px 18px rgba(23, 24, 35, 0.06); }
 .zhang_home_mini_cover {
-  width: clamp(84px, 5.8vw, 116px);
-  height: clamp(112px, 8vw, 150px);
+  width: clamp(140px, 10.5vw, 195px);
+  height: clamp(186px, 14vw, 260px);
   align-self: center;
   object-fit: cover;
   border-radius: 6px;
@@ -1092,7 +1092,7 @@ textarea.zhang_input { height: auto; padding: 12px 14px; resize: vertical; min-h
     row-gap: 16px;
   }
   .zhang_mini_card { height: auto; align-items: center; }
-  .zhang_home_mini_cover { width: 84px; height: 112px; }
+  .zhang_home_mini_cover { width: 100px; height: 134px; }
   .zhang_back_top { right: 12px; width: 40px; height: 40px; }
 }
 @media (max-width: 560px) {

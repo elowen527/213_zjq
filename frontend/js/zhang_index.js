@@ -105,7 +105,7 @@
       '</div>' +
       '<div class="zhang_home_cat_body">' +
         zhangFeatureCardHtml(zhangList[0]) +
-        '<div class="zhang_mini_grid">' + zhangList.slice(1, 9).map(zhangMiniCardHtml).join('') + '</div>' +
+        '<div class="zhang_mini_grid">' + zhangList.slice(1, 7).map(zhangMiniCardHtml).join('') + '</div>' +
       '</div>' +
     '</section>';
   }
@@ -121,7 +121,7 @@
     }
     try {
       var zhangGroups = await Promise.all(zhangNames.map(async function (zhangName) {
-        var zhangRes = await zhangFetch('/api/show/list?page=1&size=9&sort=hot&category=' +
+        var zhangRes = await zhangFetch('/api/show/list?page=1&size=7&sort=hot&category=' +
           encodeURIComponent(zhangName));
         return {
           name: zhangName,
