@@ -1,7 +1,7 @@
 // 姓名：张钧乔| 学号：24002100213 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
 
 /**
- * 首页脚本：轮播（transition + 自动播放）、品类 Tab、热门演出、分类精选
+ * 首页脚本：轮播（transition + 自动播放）、品类区块加载
  */
 (function () {
   'use strict';
@@ -59,20 +59,6 @@
     });
     zhangHero.addEventListener('mouseleave', zhangStartAutoPlay);
     zhangStartAutoPlay();
-  }
-
-  /* ================= 热门演出 ================= */
-  var zhangHotGrid = document.getElementById('zhang_hot_grid');
-
-  async function zhangLoadHot() {
-    zhangHotGrid.innerHTML = new Array(4).fill('<div class="zhang_skeleton zhang_skeleton_card"></div>').join('');
-    var zhangResult = await zhangFetch('/api/show/list?page=1&size=8&sort=hot');
-    if (zhangResult.code === 0) {
-      zhangRenderShowGrid(zhangHotGrid, zhangResult.data.list);
-    } else {
-      zhangHotGrid.innerHTML = '<div class="zhang_empty zhang_empty_grid"><p>' +
-        zhangEscapeHtml(zhangResult.msg) + '</p></div>';
-    }
   }
 
   /* ================= 分类演出区块（每个品类：大卡 + 小卡） ================= */
@@ -153,6 +139,5 @@
     }
   }
 
-  zhangLoadHot();
   zhangLoadCategorySections();
 })();
