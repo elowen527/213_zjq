@@ -73,21 +73,21 @@ button { cursor: pointer; border: none; background: none; }
   transition: box-shadow var(--zhang_transition);
 }
 .zhang_topbar.zhang_scrolled { box-shadow: 0 6px 20px rgba(20, 20, 30, 0.08); }
-.zhang_topbar_inner { display: flex; align-items: center; flex-wrap: wrap; row-gap: 8px; gap: clamp(10px, 1.4vw, 24px); height: auto; min-height: clamp(64px, 4.6vw, 82px); padding: 8px 0; }
+.zhang_topbar_inner { display: flex; align-items: center; flex-wrap: wrap; row-gap: 10px; gap: clamp(14px, 1.5vw, 30px); height: auto; min-height: clamp(82px, 5.2vw, 104px); padding: 12px 0; }
 
 .zhang_logo { display: flex; align-items: flex-end; gap: 6px; flex: none; }
 .zhang_logo_mark {
-  font-size: 52.8px;
+  font-size: 44px;
   font-weight: 800;
-  letter-spacing: 1px;
+  letter-spacing: 2px;
   color: var(--zhang_red);
   line-height: 1;
 }
-.zhang_logo_sub { font-size: 23.4px; color: var(--zhang_text_3); padding-bottom: 3px; letter-spacing: 2px; }
+.zhang_logo_sub { font-size: 18px; color: var(--zhang_text_3); padding-bottom: 4px; letter-spacing: 3px; }
 
-.zhang_city { position: relative; display: flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 10px; color: var(--zhang_text_2); font-size: 30.6px; flex: none; cursor: pointer; transition: all var(--zhang_transition); }
+.zhang_city { position: relative; display: flex; align-items: center; gap: 4px; padding: 6px 10px; border-radius: 12px; color: var(--zhang_text_2); font-size: 24px; flex: none; cursor: pointer; transition: all var(--zhang_transition); }
 .zhang_city:hover { background: var(--zhang_red_soft); color: var(--zhang_red); }
-.zhang_city .zhang_icon { font-size: 35.4px; color: var(--zhang_red); }
+.zhang_city .zhang_icon { font-size: 26px; color: var(--zhang_red); }
 .zhang_city_caret { width: 0; height: 0; border-left: 6.1px solid transparent; border-right: 6.1px solid transparent; border-top: 7.3px solid currentColor; transition: transform var(--zhang_transition); }
 .zhang_city[aria-expanded="true"] .zhang_city_caret { transform: rotate(180deg); }
 .zhang_city_drop {
@@ -126,12 +126,13 @@ button { cursor: pointer; border: none; background: none; }
 .zhang_city_drop_item.zhang_active { background: var(--zhang_red_soft); color: var(--zhang_red); font-weight: 600; }
 .zhang_city_drop_item small { font-size: 18.2px; color: var(--zhang_text_3); }
 
-.zhang_nav_links { display: flex; align-items: center; flex-wrap: wrap; gap: clamp(10px, 1.2vw, 22px); flex: 0 1 auto; }
+.zhang_nav_links { display: flex; align-items: center; flex-wrap: wrap; gap: clamp(14px, 1.5vw, 32px); flex: 0 1 auto; }
 .zhang_nav_links a {
   position: relative;
-  font-size: 29.3px;
+  font-size: 21px;
+  font-weight: 500;
   color: var(--zhang_text_2);
-  padding: 6px 0;
+  padding: 8px 0;
   transition: color var(--zhang_transition);
 }
 .zhang_nav_links a::after {
@@ -140,7 +141,7 @@ button { cursor: pointer; border: none; background: none; }
   left: 50%;
   bottom: 0;
   width: 0;
-  height: 2px;
+  height: 3px;
   background: var(--zhang_red);
   border-radius: 2px;
   transition: all var(--zhang_transition);
@@ -155,55 +156,57 @@ button { cursor: pointer; border: none; background: none; }
   margin-left: auto;
   background: #f2f3f5;
   border: 1px solid transparent;
-  border-radius: 22px;
-  padding: 0 4px 0 14px;
-  height: 40px;
-  width: clamp(170px, 17vw, 320px);
+  border-radius: 25px;
+  padding: 0 5px 0 18px;
+  height: 50px;
+  width: clamp(240px, 22vw, 460px);
   transition: all var(--zhang_transition);
 }
 .zhang_top_search:focus-within { background: #fff; border-color: var(--zhang_red); box-shadow: 0 0 0 3px rgba(255, 45, 81, 0.1); }
-.zhang_top_search .zhang_icon { color: var(--zhang_text_3); }
-.zhang_top_search input { flex: 1; min-width: 0; border: none; outline: none; background: transparent; padding: 0 10px; font-size: 25.3px; }
+.zhang_top_search .zhang_icon { color: var(--zhang_text_3); font-size: 22px; }
+.zhang_top_search input { flex: 1; min-width: 0; border: none; outline: none; background: transparent; padding: 0 10px; font-size: 19px; }
 .zhang_top_search button {
   background: var(--zhang_red);
   color: #fff;
-  height: 32px;
-  padding: 0 16px;
-  border-radius: 18px;
-  font-size: 25.3px;
+  height: 40px;
+  padding: 0 22px;
+  border-radius: 20px;
+  font-size: 17px;
+  font-weight: 500;
   white-space: nowrap;
   flex: none;
   transition: background var(--zhang_transition);
 }
 .zhang_top_search button:hover { background: var(--zhang_red_dark); }
 
-.zhang_user_area { display: flex; align-items: center; gap: 10px; flex: none; }
-.zhang_user_link { font-size: 27.4px; color: var(--zhang_text_2); transition: color var(--zhang_transition); }
+.zhang_user_area { display: flex; align-items: center; gap: 14px; flex: none; }
+.zhang_user_link { font-size: 20px; color: var(--zhang_text_2); transition: color var(--zhang_transition); }
 .zhang_user_link:hover { color: var(--zhang_red); }
 .zhang_user_pill {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 5px 12px 5px 5px;
-  border-radius: 22px;
+  gap: 10px;
+  padding: 6px 16px 6px 6px;
+  border-radius: 24px;
   background: #f5f6f8;
   transition: background var(--zhang_transition);
 }
 .zhang_user_pill:hover { background: var(--zhang_red_soft); }
 .zhang_avatar {
-  width: 30px;
-  height: 30px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   background: linear-gradient(135deg, #ff7a9c, var(--zhang_red));
   color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 25.3px;
+  font-size: 20px;
   font-weight: 700;
   flex: none;
 }
-.zhang_user_name { font-size: 25.3px; max-width: 86px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zhang_user_name { font-size: 19px; max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zhang_topbar .zhang_btn_sm { height: 42px; padding: 0 22px; font-size: 19px; }
 .zhang_user_drop { display: flex; gap: 12px; }
 
 /* ============ 按钮 ============ */
@@ -941,12 +944,14 @@ textarea.zhang_input { height: auto; padding: 12px 14px; resize: vertical; min-h
   .zhang_show_grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (max-width: 1180px) {
-  .zhang_top_search { width: 180px; }
-  .zhang_nav_links { gap: 12px; }
+  .zhang_top_search { width: 260px; }
+  .zhang_nav_links { gap: 14px; }
 }
 @media (max-width: 1100px) {
   .zhang_show_grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .zhang_topbar_inner { flex-wrap: wrap; height: auto; padding: 10px 0; row-gap: 8px; }
+  .zhang_top_search { width: 305px; }
+  .zhang_user_area { margin-left: auto; }
 }
 @media (max-width: 900px) {
   .zhang_show_grid { grid-template-columns: repeat(2, 1fr); }
