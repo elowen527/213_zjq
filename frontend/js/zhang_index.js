@@ -96,7 +96,7 @@
 
   function zhangMiniCardHtml(zhangShow) {
     return '<a class="zhang_mini_card" href="detail.html?id=' + encodeURIComponent(zhangShow.id) + '">' +
-      '<img class="zhang_mini_cover" src="' + zhangEscapeHtml(zhangShow.cover) + '" alt="' +
+      '<img class="zhang_home_mini_cover" src="' + zhangEscapeHtml(zhangShow.cover) + '" alt="' +
         zhangEscapeHtml(zhangShow.title) + '" loading="lazy">' +
       '<div class="zhang_mini_info">' +
         '<h4 class="zhang_mini_title">' + zhangEscapeHtml(zhangShow.title) + '</h4>' +

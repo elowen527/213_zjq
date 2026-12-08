@@ -937,11 +937,37 @@ textarea.zhang_input { height: auto; padding: 12px 14px; resize: vertical; min-h
 .zhang_feature_meta { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; font-size: 12px; color: rgba(255, 255, 255, 0.78); }
 .zhang_feature_price { display: inline-block; margin-top: 10px; font-size: 18px; font-weight: 700; color: #fff; }
 
-.zhang_mini_grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 22px; align-content: start; }
-.zhang_mini_card { display: flex; gap: 12px; padding: 8px; border-radius: 10px; transition: background var(--zhang_transition), box-shadow var(--zhang_transition); }
+.zhang_mini_grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  column-gap: 20px;
+  row-gap: clamp(14px, 1.4vw, 22px);
+  height: 100%;
+  align-self: stretch;
+  min-height: 0;
+}
+.zhang_mini_card {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  height: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: background var(--zhang_transition), box-shadow var(--zhang_transition);
+}
 .zhang_mini_card:hover { background: #fff; box-shadow: var(--zhang_shadow); }
-.zhang_mini_cover { width: 84px; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 6px; flex: none; background: #eceef2; }
-.zhang_mini_info { display: flex; flex-direction: column; min-width: 0; }
+.zhang_home_mini_cover {
+  width: 84px;
+  height: clamp(112px, 9.5vw, 138px);
+  align-self: center;
+  object-fit: cover;
+  border-radius: 6px;
+  flex: none;
+  background: #eceef2;
+}
+.zhang_mini_info { display: flex; flex-direction: column; min-width: 0; height: 100%; }
 .zhang_mini_title {
   font-size: 14px;
   line-height: 1.45;
@@ -958,12 +984,18 @@ textarea.zhang_input { height: auto; padding: 12px 14px; resize: vertical; min-h
 
 @media (max-width: 1180px) {
   .zhang_home_cat_body { grid-template-columns: 260px 1fr; gap: 20px; }
-  .zhang_mini_grid { grid-template-columns: repeat(3, 1fr); }
 }
 @media (max-width: 900px) {
   .zhang_home_cat_body { grid-template-columns: 1fr; }
   .zhang_feature_card { aspect-ratio: 16 / 9; }
-  .zhang_mini_grid { grid-template-columns: repeat(2, 1fr); }
+  .zhang_mini_grid {
+    height: auto;
+    grid-template-rows: none;
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 16px;
+  }
+  .zhang_mini_card { height: auto; align-items: center; }
+  .zhang_home_mini_cover { width: 84px; height: 112px; }
 }
 @media (max-width: 560px) {
   .zhang_mini_grid { grid-template-columns: 1fr; }
