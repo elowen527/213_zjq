@@ -11,8 +11,9 @@
 - 姓名：张钧乔
 - 选题来源：给定题目（模仿大麦网 PC 端）
 - 技术栈：原生 HTML5 / CSS3 / ES6+ + Node.js Express + MySQL
-- GitHub 仓库：https://github.com/elowen527/213_zjq（远程已配置，尚未推送）
+- GitHub 仓库：https://github.com/elowen527/213_zjq（公开仓库，已推送 master 分支）
 - 本地地址：http://localhost:9213
+- 在线预览：https://elowen527.github.io/213_zjq/ （GitHub Pages 仅托管前端静态页面，数据接口需本地运行后端）
 
 ## 功能概览
 
