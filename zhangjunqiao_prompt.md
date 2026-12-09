@@ -405,3 +405,10 @@
 - 提示词原文：
 
 创建技能skill：提交到github,commit和push整个项目到 `https://github.com/elowen527/213_zjq`公钥已设置
+
+## 2026-12-09 11:05:00
+
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词原文：
+
+/plan 关于课程内容不要提交
