@@ -77,7 +77,6 @@
 │  ├─ zhang_interface.md      # 接口记录（只追加）
 │  ├─ zhang_database.md       # 数据库记录（只追加）
 │  └─ .env                    # 凭据与密钥（不提交）
-├─ docs/                      # 课程资料与归档页，仅保留在本地，不纳入仓库
 ├─ zhangjunqiao_prompt.md     # 开发提示词记录
 ├─ start.bat                  # 一键启动
 ├─ AGENTS.md                  # 项目开发规则

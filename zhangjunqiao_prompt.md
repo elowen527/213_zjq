@@ -426,3 +426,10 @@
 - 提示词原文：
 
 /plan 更新报告
+
+## 2026-12-09 17:20:00
+
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词原文：
+
+/plan 课程 doc/docx、图片/、font_*、docs/archive 移出提交目录
