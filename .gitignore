@@ -14,3 +14,9 @@ node_modules/
 *.docx
 图片/
 font_*/
+
+# 课程与报告资料（只保留在本地，不进入仓库）
+高级网页设计*
+docs/zhang_project_score.xlsx
+docs/reference/
+docs/archive/
