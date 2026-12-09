@@ -8,7 +8,11 @@ node_modules/
 ~$*
 
 # 课程与设计素材（不进入提交包）
-.trae/
+# AI 开发目录：只纳入可复用的技能，其余本地保留
+.trae/*
+!.trae/skills/
+.trae/skills/*
+!.trae/skills/github-commit-push/
 .trae-html-share-packages/
 *.doc
 *.docx
