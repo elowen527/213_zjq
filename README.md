@@ -1,6 +1,6 @@
 <!--
 姓名：张钧乔| 学号：24002100213 |
-时间：2026-12-09 | 大模型：DeepSeek-V4.1-Flash
+时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
 -->
 
 # 大麦网演出票务平台（PC 端）的模仿与制作
@@ -13,7 +13,6 @@
 - 技术栈：原生 HTML5 / CSS3 / ES6+ + Node.js Express + MySQL
 - GitHub 仓库：https://github.com/elowen527/213_zjq（公开仓库，已推送 master 分支）
 - 本地地址：http://localhost:9213
-- 在线预览：https://elowen527.github.io/213_zjq/ （GitHub Pages 仅托管前端静态页面，数据接口需本地运行后端）
 
 ## 功能概览
 
@@ -55,7 +54,7 @@
 | 前台页面 | 9 个 |
 | 后台页面 | 6 个 |
 | RESTful 接口 | 32 个（前台 18 + 后台 14） |
-| MySQL 数据表 | 7 张 |
+| MySQL 数据表 | 15 张（`backend/zhang_database.md` 含完整建表语句与测试数据） |
 | 前端页面脚本 | 17 个（`frontend/js/zhang_*.js`） |
 
 ## 目录结构
@@ -74,7 +73,7 @@
 │  ├─ app.js                  # 入口，端口 9213
 │  ├─ config/zhang_db.js      # mysql2 连接池
 │  ├─ routes/ controllers/ models/ services/ middleware/
-│  ├─ data/zhang_init.sql     # 一键重建数据库
+│  ├─ data/zhang_init.sql     # 初始建表脚本（6 张核心表）
 │  ├─ zhang_interface.md      # 接口记录（只追加）
 │  ├─ zhang_database.md       # 数据库记录（只追加）
 │  └─ .env                    # 凭据与密钥（不提交）
