@@ -65,3 +65,16 @@
 ## 前端约定
 - 服务器返回的数据和错误信息输出到浏览器控制台（`console.log` / `console.error`）
 - 新建 HTML 页面后，在 `frontend/index.html` 中追加超链接入口；文件名包含 `detail` 的页面除外
+
+## 代码风格
+- 缩进 2 个空格，字符串统一单引号，语句结尾必须带分号
+- 函数名、变量名采用 `zhang_` 前缀 + 小驼峰（如 `zhangLoadShowList`），常量全大写并用下划线分隔
+- 异步统一 `async/await`，接口调用必须包 `try/catch`，失败时用 `console.error` 输出中文错误信息
+- 单个 JS 文件不超过 500 行，超出按页面职责拆分到 `frontend/js/zhang_*.js`
+- CSS 按「变量 → 基础样式 → 布局 → 组件 → 响应式」顺序组织，新增断点写在该区块末尾
+
+## 提交规范
+- 采用 Conventional Commits：`feat:` / `fix:` / `docs:` / `chore:` + 中文概述（如 `feat: 新增订单取消接口`）
+- 一次提交只做一件事，提交信息说明“做了什么”，不写“update”“修改”这类空泛描述
+- 提交前必须 `git status` 自查，确认不包含 `.env`、`node_modules/`、课程文件（报告 doc/pdf、评分表、参考图、归档页）
+- 不 force push，不改写已推送的历史；推送前先确认本地分支与 `origin/master` 的关系
